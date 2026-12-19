@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0e14">
+<meta name="description" content="Scan a QR code and see cafe, bakery, fashion, electronics and accessory products in interactive 3D and AR at real size, then order on WhatsApp. No app install.">
+<meta property="og:title" content="AR Product Display System">
+<meta property="og:description" content="QR menus and product displays in 3D/AR: scan, place it on your table at real size, order on WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<title>AR Product Display System — Scan. See in 3D. Order.</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+<script src="assets/qrcode.min.js"></script>
+<style>
+:root{--bg:#0b0e14;--bg2:#11151f;--card:#161c29;--line:#26304a;--ink:#f2f5fb;--mut:#a7b2c8;--acc:#ffb020;--acc2:#22d3ee;--ok:#34d399;--bad:#f87171;--r:18px}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 600px at 85% -10%,#1d2a4a 0,transparent 60%),radial-gradient(800px 500px at -10% 30%,#2a1e08 0,transparent 55%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+a{color:var(--acc2)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(11,14,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.02em}.brand span{color:var(--acc)}
+.nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.nav a,.nav button{color:var(--mut);text-decoration:none;padding:10px 12px;border-radius:999px;background:none;border:0;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover,.nav button:hover{color:var(--ink);background:var(--card)}
+.cartbtn{background:var(--acc)!important;color:#1a1200!important;font-weight:700}
+.hero{padding:56px 0 34px;display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+.hero h1{font-size:clamp(2rem,5.4vw,3.6rem);line-height:1.06;margin:.2em 0}
+.hero h1 em{color:var(--acc);font-style:normal}
+.hero p{color:var(--mut);font-size:1.08rem;max-width:34em}
+.kicker{color:var(--acc2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{background:var(--acc);color:#1a1200;border:0;border-radius:999px;padding:12px 22px;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:8px 16px;min-height:44px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.phone{justify-self:center;width:min(300px,86vw);aspect-ratio:9/18.5;background:#05070c;border:2px solid var(--line);border-radius:38px;padding:14px;position:relative;box-shadow:0 40px 80px rgba(0,0,0,.55);animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+.phone .screen{background:linear-gradient(160deg,#182238,#0d1220 60%);border-radius:28px;height:100%;padding:16px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.scanbox{border:2px dashed var(--acc2);border-radius:16px;padding:14px;text-align:center;position:relative}
+.scanline{height:3px;background:var(--acc);border-radius:3px;animation:scan 2.6s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(54px)}}
+.qrmini{background:#fff;border-radius:10px;padding:8px;width:92px;height:92px;margin:6px auto}
+.qrmini img,.qrmini canvas{width:100%!important;height:100%!important}
+.pill{display:inline-block;background:rgba(34,211,238,.14);color:var(--acc2);border:1px solid rgba(34,211,238,.4);padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:650}
+section{padding:42px 0}
+h2{font-size:clamp(1.5rem,3.4vw,2.2rem);margin:.1em 0 .35em}
+.sub{color:var(--mut);max-width:46em}
+.reveal{opacity:1;transform:none}
+.reveal.in{animation:rise .7s ease both}
+@keyframes rise{from{transform:translateY(18px)}to{transform:none}}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:10px 16px;font-weight:650}
+.tab[aria-pressed="true"]{background:var(--acc);color:#1a1200;border-color:var(--acc)}
+.search{margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:11px 16px;min-width:min(260px,100%);min-height:44px}
+.feathead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 14px}.feathead h3{margin:0;font-size:1.3rem}.card.feat{border-color:var(--acc)}.visual.tall{height:210px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc)}
+.visual{height:170px;display:grid;place-items:center;position:relative;background:radial-gradient(240px 140px at 50% 30%,rgba(255,176,32,.28),transparent 70%),linear-gradient(150deg,#1c2740,#101623)}
+.visual img{width:100%;height:100%;object-fit:cover}
+.visual .glyph{font-size:4.2rem;font-weight:800;color:rgba(255,255,255,.9);text-shadow:0 14px 34px rgba(0,0,0,.6)}
+.visual .dim{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.65);padding:3px 10px;border-radius:999px;font-size:.78rem}
+.visual .cat{position:absolute;right:10px;top:10px}
+.cardbody{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cardbody h3{margin:0;font-size:1.08rem}
+.cardbody p{margin:0;color:var(--mut);font-size:.92rem;flex:1}
+.price{font-size:1.25rem;font-weight:800;color:var(--acc)}
+.demo{font-size:.76rem;color:var(--acc2)}
+.cardactions{display:flex;gap:8px;padding:0 16px 16px;flex-wrap:wrap}
+.cardactions .btn{flex:1;justify-content:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:24px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.step .n{width:46px;height:46px;border-radius:50%;background:var(--acc);color:#1a1200;font-weight:800;display:grid;place-items:center;font-size:1.2rem;margin-bottom:12px}
+.step p{color:var(--mut);margin:.3em 0}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:24px}
+.pack{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.pack.hot{border-color:var(--acc)}
+.pack .amt{font-size:1.9rem;font-weight:850;color:var(--acc)}
+.pack ul{color:var(--mut);padding-left:1.15em}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details p{color:var(--mut)}
+.notice{border:1px solid rgba(255,176,32,.5);background:rgba(255,176,32,.08);border-radius:14px;padding:14px 18px;color:#ffe1a1}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(3,5,9,.78);display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.sheet{background:var(--bg2);border:1px solid var(--line);border-radius:22px 22px 0 0;width:min(880px,100%);max-height:94dvh;overflow:auto;padding:20px}
+@media(min-width:720px){.modal{align-items:center;padding:20px}.sheet{border-radius:22px}}
+.sheethead{display:flex;align-items:start;gap:12px}
+.sheethead h3{margin:0;font-size:1.4rem;flex:1}
+.x{background:var(--card);border:1px solid var(--line);border-radius:50%;width:44px;height:44px;font-size:1.15rem;flex:none}
+model-viewer{display:block;width:100%;height:min(52dvh,460px);background:radial-gradient(420px 260px at 50% 35%,#22304f,#0c1019 75%);border-radius:16px;--poster-color:transparent}
+.arbtn{background:var(--acc);color:#1a1200;border:0;border-radius:999px;padding:14px 26px;font-weight:800;font-size:1.05rem;flex:1;min-width:min(280px,100%)}
+.arnotice{display:none;border:1px solid rgba(34,211,238,.55);background:rgba(34,211,238,.09);border-radius:14px;padding:14px 16px;margin:12px 0;color:#cffafe}
+.arnotice.show{display:block}
+.loadmsg{position:absolute;inset:auto 12px 12px 12px;text-align:center;background:rgba(0,0,0,.62);border-radius:999px;padding:8px 14px;font-size:.9rem}
+.qrurl{word-break:break-all;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.92rem}
+.viewwrap{position:relative;margin:14px 0}
+.fallback{display:none;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.45);color:#fecaca;border-radius:12px;padding:12px 16px;margin:10px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.qty{display:inline-flex;align-items:center;gap:6px}
+.qty button{width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:1.15rem}
+.qty output{min-width:2ch;text-align:center;font-weight:800}
+select.size{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 14px;min-height:44px}
+.drawer{display:none;position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(420px,94vw);background:var(--bg2);border-left:1px solid var(--line);transform:translateX(105%);transition:transform .3s ease;padding:20px;overflow:auto;padding-bottom:max(20px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.drawer.open{display:block;transform:none;animation:drawerIn .3s ease}@keyframes drawerIn{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}
+.cartline{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+.cartline .grow{flex:1}
+.mut{color:var(--mut)}.small{font-size:.86rem}
+.qrbig{background:#fff;border-radius:16px;padding:14px;width:min(280px,80vw);margin:14px auto}
+.qrbig img,.qrbig canvas{width:100%!important;height:auto!important}
+.tent{display:none;background:#fff;color:#111;text-align:center;padding:36px 20px;border-radius:18px;margin:20px auto;max-width:520px}
+.adminform{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:.88rem;color:var(--mut);font-weight:650}
+label.f input,label.f select,label.f textarea{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:44px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+td .btn{margin:2px}
+.tablewrap{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--acc);color:#1a1200;font-weight:750;padding:13px 22px;border-radius:999px;z-index:90;transition:transform .3s ease;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+video.cam{width:100%;border-radius:16px;background:#000;max-height:56dvh;object-fit:cover}
+.camwrap{position:relative}
+.camchip{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);background:rgba(0,0,0,.55);border:2px dashed var(--acc);color:#fff;border-radius:16px;padding:16px 20px;font-weight:800;touch-action:none;cursor:grab;text-align:center}
+footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--mut)}
+/* Camera AR (in-page, works inside in-app browsers) */
+.camar{position:fixed;inset:0;z-index:120;background:#000;display:none;flex-direction:column}
+.camar.open{display:flex}
+.camar video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.camstage{position:absolute;inset:0;overflow:hidden;touch-action:none}
+.cammodel{position:absolute;left:50%;top:52%;width:min(62vw,340px);height:min(62vw,340px);transform:translate(-50%,-50%);cursor:grab;touch-action:none}
+.cammodel:active{cursor:grabbing}
+.cammodel model-viewer{width:100%;height:100%;background:transparent;border-radius:0;--poster-color:transparent;pointer-events:none}
+.groundshadow{position:absolute;left:12%;right:12%;bottom:4%;height:34px;background:radial-gradient(ellipse at center,rgba(0,0,0,.55),transparent 70%);border-radius:50%;pointer-events:none}
+.camtop{position:relative;z-index:3;display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(180deg,rgba(0,0,0,.72),transparent)}
+.camtop .grow{flex:1}.camtop strong{display:block}.camtop .small{color:#dbe4f5}
+.cambottom{position:relative;z-index:3;margin-top:auto;padding:14px 16px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(0deg,rgba(0,0,0,.82),transparent)}
+.cambottom label{display:flex;align-items:center;gap:10px;font-size:.86rem;color:#e6ecf8;margin:6px 0}
+.cambottom input[type=range]{flex:1;min-height:44px;accent-color:var(--acc)}
+.camintro{position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:20px;background:rgba(3,5,9,.88)}
+.camintro[hidden]{display:none}
+.camcard{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:24px;max-width:460px;width:100%;text-align:center}
+.camcard img{width:100%;height:170px;object-fit:cover;border-radius:14px;margin-bottom:14px}
+.progresswrap{height:8px;background:rgba(255,255,255,.14);border-radius:999px;overflow:hidden;margin:10px 0 0}
+.progresswrap i{display:block;height:100%;width:0;background:var(--acc);border-radius:999px;transition:width .25s ease}
+.launchrow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.launchrow .btn{flex:1;justify-content:center;min-width:min(220px,100%);padding:14px 18px;font-size:1.02rem}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:34px}.search{margin-left:0;width:100%}th:nth-child(2),td:nth-child(2),th:nth-child(4),td:nth-child(4){display:none}td .btn{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+@media print{body>*{display:none!important}.tent{display:block!important;color:#000;background:#fff;text-align:center;padding:40px;font-family:system-ui}.tent .qrbig{border:2px solid #000}.tent h1{font-size:2rem}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <div class="brand" id="brandName">AR<span>·</span>Menu</div>
+  <nav class="nav" aria-label="Main">
+    <a href="#catalogue">Catalogue</a><a href="#how">How it works</a><a href="#packages">Packages</a><a href="#admin">Admin</a>
+    <button class="cartbtn" id="openCart" type="button">Order (<span id="cartCount">0</span>)</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="kicker" id="heroTagline">QR menus &amp; product displays in 3D / AR</div>
+      <h1>Scan the QR. See it <em>on your table</em>, real size. Then order.</h1>
+      <p>Customers point their phone camera at a table QR code and the dish, cake, outfit or shoe appears in interactive 3D — and in AR on supported phones — so they can check real size, texture and every angle before buying. No app to install.</p>
+      <div class="cta">
+        <a class="btn" href="#catalogue">Browse the live demo catalogue</a>
+        <button class="btn ghost" id="masterQrBtn" type="button">Show master menu QR</button>
+      </div>
+      <p class="small mut">Demo catalogue below uses open sample 3D models, clearly labelled. A client's own products replace them with their real models.</p>
+    </div>
+    <div class="phone" aria-hidden="true"><div class="screen">
+      <span class="pill">Step 1 · Scan</span>
+      <div class="scanbox"><div class="qrmini" id="heroQr"></div><div class="scanline"></div><div class="small mut">Table QR code — asal public link</div><div class="small" id="heroQrUrl" style="word-break:break-all;color:var(--acc2)"></div></div>
+      <span class="pill">Step 2 · See in 3D / AR</span>
+      <div class="small mut">Rotate it. Zoom in. Place it on the table at true size — 24 × 24 × 9 cm, not a guess.</div>
+      <span class="pill">Step 3 · Order</span>
+      <div class="small mut">One tap sends the order to the shop on WhatsApp.</div>
+    </div></div>
+  </section>
+
+  <section id="catalogue" class="reveal">
+    <h2 id="catTitle">Live AR catalogue</h2>
+    <p class="sub">Pick a category, open a product, drag to rotate it in 3D, then tap <strong>Table par rakho (AR)</strong> — camera permission ke baad product table par aa jata hai. Prices and sizes below are demo values for the sample models.</p>
+    <div class="notice" style="margin:18px 0"><strong id="qrHostTitle">QR browser-direct link par hai</strong> <span id="qrHostNote">— scan karne par product seedha phone ke browser (Chrome/Safari) mein khule ga, kisi app ke andar nahi.</span> Master QR link:<div class="qrurl" id="masterUrlText" style="margin-top:8px"></div><span class="small">QR scan karte hi wohi product saamne khule ga. <strong>Table par rakho</strong> dabao, camera allow karo — product table par aa jayega (<strong>Chrome/Safari</strong> mein asal Native AR; agar page kisi app ke andar khula ho to wahan Camera AR chalega, kaali screen kabhi nahi).</span></div>
+    <div class="feathead"><h3>Try in AR — Demo Products</h3><span class="pill">Real photos · matching 3D · own QR each</span></div>
+    <p class="sub">Four ready-to-try demos: open one, rotate it in 3D, tap <strong>Table par rakho (AR)</strong>, or show its QR code and scan it with another phone.</p>
+    <div class="grid" id="featuredGrid" style="margin:16px 0 8px"></div>
+    <div class="tools">
+      <div class="tabs" id="tabs" role="group" aria-label="Categories"></div>
+      <button class="btn ghost small" id="catQrBtn" type="button">Category QR</button>
+      <input class="search" id="search" type="search" placeholder="Search products…" aria-label="Search products">
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="mut" id="emptyMsg" hidden>No products match. Try another category or search.</p>
+  </section>
+
+  <section id="how" class="reveal">
+    <h2>How it works</h2>
+    <p class="sub">Built on open web standards — Google's <code>&lt;model-viewer&gt;</code> with WebXR and Scene Viewer on Android, Quick Look on iPhone — so there is no paid AR platform and no app for customers to install.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Scan QR</h3><p>A printed QR on the table, menu card, shop window or packaging opens this catalogue — or one exact product — in the phone browser.</p></div>
+      <div class="step"><div class="n">2</div><h3>See it in 3D / AR, real size</h3><p>The product loads as a real 3D model (GLB). Customers rotate and zoom it, then place it on their table or floor at its true dimensions.</p></div>
+      <div class="step"><div class="n">3</div><h3>Order on WhatsApp</h3><p>Add to order, tap checkout, and a pre-written WhatsApp message with items and total goes straight to the business number.</p></div>
+    </div>
+    <p class="notice" style="margin-top:22px"><strong>Honest tech note:</strong> older reel recommendations are out of date — Adobe Aero was retired on 6 Nov 2025 and Blippar/Blippbuilder subscriptions are paid/paused, so this system does not depend on either. Sketchfab, Spline or Blender are only places to <em>get or make</em> .glb models — always check each model's licence before commercial use.</p>
+  </section>
+
+  <section id="packages" class="reveal">
+    <h2>For cafes, bakeries, clothing &amp; shoe shops</h2>
+    <p class="sub">Example packages inside the PKR 20,000–60,000 per-client range mentioned in the reference video. These are editable examples, not a price list carved in stone — and no income is guaranteed; the video's “10 clients = 3–5 lakh/month” line is the creator's claim, not a promise.</p>
+    <div class="packs" id="packs"></div>
+    <p class="sub" style="margin-top:18px"><strong>What a client provides:</strong> product list with prices and real dimensions, good product photos, WhatsApp number — and either ready 3D (.glb) models or photos for model-making as a paid extra. Every product shown in AR needs its own 3D model; that is the real work behind the price.</p>
+  </section>
+
+  <section id="faq" class="reveal">
+    <h2>Honest FAQ</h2>
+    <details><summary>Does the customer need to install an app?</summary><p>No. The QR opens a web page. AR uses the phone's built-in viewer: Scene Viewer / WebXR on Android, Quick Look on iPhone (model-viewer generates a USDZ from the GLB on the fly in Safari; add a ready USDZ per product in Admin for the most reliable iPhone results).</p></details>
+    <details><summary>What does each product need?</summary><p>One 3D model file (.glb) per product, plus its real dimensions so AR shows true size. Models can come from Sketchfab/Spline downloads (check the licence), a 3D artist, or photogrammetry scans of the real product in Blender.</p></details>
+    <details><summary>Does it work without internet?</summary><p>No — the page and 3D models load over the internet, like any website. Models are kept small so they load fast on mobile data.</p></details>
+    <details><summary>What if a phone does not support AR?</summary><p>The interactive 3D view still works everywhere: rotate, zoom and inspect. A clearly-labelled camera preview with manual placement is included as a fallback — it is not surface-tracking AR and is never presented as such.</p></details>
+    <details><summary>How do customers scan from their own phones?</summary><p>QR codes always point to the host this page is served from (the exact address is printed under each QR so you can verify before printing). Hosted on a normal web address (GitHub Pages or your own domain), scanning opens the phone browser directly — Chrome on Android, Safari on iPhone — even if other apps are installed. One exception: a muse.ai link is an app link, so Android opens the Muse app for it when installed; that is why customer QRs are generated from the browser-direct host, never from muse.ai. If you move to your own domain, just open the page there (QRs follow automatically) or set “Public menu URL” in Admin. Scanning opens that exact product. Tap “Table par rakho”, allow the camera, and the product appears on the table: inside an app browser this is in-page Camera AR (manual placement); in Chrome on Android or Safari on iPhone it is native surface-tracking AR at real size. A “Chrome mein kholo (Native AR)” button is shown inside apps.</p></details>
+  </section>
+  <section id="admin" class="reveal">
+    <h2>Admin panel</h2>
+    <p class="sub">Manage the catalogue and business settings. <strong>Changes live in this browser session only</strong> — export the catalogue JSON to keep or move it, and import it back anytime. QR codes point to this page’s current host automatically (browser-direct on GitHub Pages / your own domain — scan opens Chrome/Safari, not an app). Set “Public menu URL” only to force a different domain; leave it empty for auto. HTTPS, HSTS and security headers are hosting-layer settings to switch on where you publish.</p>
+    <h3>Business settings</h3>
+    <div class="adminform">
+      <label class="f">Business name<input id="setName" type="text"></label>
+      <label class="f">Tagline<input id="setTagline" type="text"></label>
+      <label class="f">WhatsApp number (placeholder until set)<input id="setWa" type="tel" inputmode="tel"></label>
+      <label class="f">Currency label<input id="setCur" type="text"></label>
+      <label class="f">Public menu URL — khaali chhoro to QR isi page ke host par bane ga (browser-direct)<input id="setUrl" type="url" placeholder="Auto: current host"></label>
+    </div>
+    <p class="small mut">QR check — master: <span id="adminMasterUrl" style="word-break:break-all;color:var(--acc2)"></span><br>Example product QR: <span id="adminProductUrl" style="word-break:break-all;color:var(--acc2)"></span></p>
+    <div class="row"><button class="btn small" id="saveSettings" type="button">Apply settings</button>
+    <button class="btn ghost small" id="exportBtn" type="button">Export catalogue JSON</button>
+    <label class="btn ghost small" style="cursor:pointer">Import JSON<input id="importFile" type="file" accept="application/json" hidden></label>
+    <button class="btn ghost small" id="resetBtn" type="button">Reset to demo catalogue</button></div>
+    <h3 id="formTitle">Add product</h3>
+    <div class="adminform">
+      <label class="f">Name<input id="pName" type="text"></label>
+      <label class="f">Category<select id="pCat"></select></label>
+      <label class="f">Price<input id="pPrice" type="number" min="0" step="1"></label>
+      <label class="f">Dimensions (cm)<input id="pDims" type="text" placeholder="24 × 24 × 9 cm"></label>
+      <label class="f">Sizes (comma separated, optional)<input id="pSizes" type="text" placeholder="Small, Medium, Large"></label>
+      <label class="f">Image URL (optional)<input id="pImg" type="url" placeholder="https://…"></label>
+      <label class="f">GLB model URL<input id="pGlb" type="url" placeholder="https://…/model.glb"></label>
+      <label class="f">USDZ URL for iPhone (optional)<input id="pUsdz" type="url" placeholder="https://…/model.usdz"></label>
+      <label class="f">Description<textarea id="pDesc" rows="2"></textarea></label>
+    </div>
+    <div class="row"><button class="btn small" id="saveProduct" type="button">Save product</button>
+    <button class="btn ghost small" id="cancelEdit" type="button" hidden>Cancel edit</button></div>
+    <div class="tablewrap"><table aria-label="Products">
+      <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Active</th><th>Actions</th></tr></thead>
+      <tbody id="adminRows"></tbody>
+    </table></div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p><strong id="footName">AR·Menu</strong> — QR product displays in 3D/AR. Demo 3D models are open sample models (Google model-viewer / Khronos glTF samples); replace them with each client's own licensed product models before selling. WhatsApp number is a placeholder until set in Admin; QR codes point to the live public link shown above.</p>
+  <p class="small">Credits: Burger &amp; Pizza 3D models by <a href="https://vinish.dev/free-3d-models/food" target="_blank" rel="noopener">vinish.dev</a> (CC BY 4.0). Smartphone &amp; laptop 3D models from <a href="https://mint.gg/free-3d-models/collection/phones-and-computers" target="_blank" rel="noopener">Mint</a> (CC0). iPhone 18 Pro photo: Apple product image via Humac. Burger, pizza and laptop photos: Unsplash photographers Amirali Mirhashemian and Ruben Menarguez. iPhone price is the reported PTA-approved 256GB price (phonelocus.pk), editable in Admin; other featured prices are demo prices.</p>
+</div></footer>
+
+<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pmName">
+  <div class="sheet">
+    <div class="sheethead"><h3 id="pmName"></h3><button class="x" data-close="productModal" type="button" aria-label="Close">✕</button></div>
+    <p class="mut" id="pmMeta"></p>
+    <div class="launchrow">
+      <button class="btn" id="arBtn" type="button">Table par rakho (AR)</button>
+      <button class="btn ghost" id="view3dBtn" type="button">3D mein dekho</button>
+    </div>
+    <div class="row" id="chromeRow" hidden style="margin:6px 0 0">
+      <button class="btn ghost small" id="chromeBtn" type="button" style="flex:1;justify-content:center">Chrome mein kholo (Native AR)</button>
+      <button class="btn ghost small" id="copyProductLink" type="button">Link copy karo</button>
+    </div>
+    <div class="viewwrap">
+      <model-viewer id="viewer" camera-controls auto-rotate ar-placement="floor" ar-scale="fixed" shadow-intensity="1" loading="eager" reveal="auto" alt="Interactive 3D model of the selected product"></model-viewer>
+      <div class="loadmsg" id="viewerLoading" hidden>3D model load ho raha hai… <span id="loadPct"></span></div>
+    </div>
+    <div class="progresswrap" id="progressWrap" hidden aria-hidden="true"><i id="progressBar"></i></div>
+    <div class="arnotice" id="arNotice" role="status"></div>
+    <div class="fallback" id="viewerFallback">3D model load nahi hua (internet check karo). Ye fake AR nahi dikhaya gaya — product details aur order neeche phir bhi kaam karte hain. <button class="btn ghost small" id="viewerRetry" type="button" style="margin-left:8px">Dobara try karo (Retry)</button> <button class="btn small" id="fallbackCamAr" type="button" style="margin-left:8px">Camera AR try karo</button></div>
+    <p id="pmDesc"></p>
+    <p class="demo" id="pmDemo"></p>
+    <div class="row">
+      <span class="price" id="pmPrice"></span>
+      <select class="size" id="pmSize" aria-label="Size"></select>
+      <span class="qty"><button id="qtyMinus" type="button" aria-label="Decrease quantity">−</button><output id="qtyOut">1</output><button id="qtyPlus" type="button" aria-label="Increase quantity">+</button></span>
+    </div>
+    <div class="row">
+      <button class="btn" id="addToOrder" type="button">Add to order</button>
+      <button class="btn ghost" id="waOrderOne" type="button">Order on WhatsApp</button>
+      <button class="btn ghost" id="pmQr" type="button">Product QR code</button>
+      <button class="btn ghost" id="camBtn" type="button">Camera preview (manual placement)</button>
+    </div>
+    <div id="camArea" hidden>
+      <p class="small mut">Manual-placement camera preview — drag the label to position it. This is <strong>not</strong> surface-tracking AR; use “Table par rakho (AR)” above — Camera AR inside apps, native AR in Chrome/Safari.</p>
+      <div class="camwrap"><video class="cam" id="camVideo" playsinline muted></video><div class="camchip" id="camChip"></div></div>
+      <div class="row"><button class="btn ghost small" id="camStop" type="button">Stop camera</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+  <div class="sheet" style="text-align:center">
+    <div class="sheethead"><h3 id="qrTitle" style="text-align:left"></h3><button class="x" data-close="qrModal" type="button" aria-label="Close">✕</button></div>
+    <p class="mut" id="qrSub">Scan to see it in 3D on your table</p>
+    <div class="qrbig" id="qrBox"></div>
+    <p class="small mut" style="margin-bottom:4px">Is QR ke andar ye asal link hai — scan se pehle check kar lo:</p><p class="qrurl" id="qrLink"></p>
+    <div class="row" style="justify-content:center">
+      <button class="btn small" id="qrDownload" type="button">Download QR PNG</button>
+      <button class="btn ghost small" id="qrCopy" type="button">Copy menu address</button>
+      <button class="btn ghost small" id="qrPrint" type="button">Show table tent</button>
+    </div>
+  </div>
+</div>
+
+<aside class="drawer" id="cartDrawer" aria-label="Your order">
+  <div class="sheethead"><h3 style="flex:1;margin:0">Your order</h3><button class="x" id="closeCart" type="button" aria-label="Close order">✕</button></div>
+  <div id="cartLines"></div>
+  <p class="mut" id="cartEmpty">Nothing added yet. Open a product and tap “Add to order”.</p>
+  <div class="row" style="justify-content:space-between"><strong>Total</strong><span class="price" id="cartTotal"></span></div>
+  <button class="btn" id="waCheckout" type="button" style="width:100%;justify-content:center">Send order on WhatsApp</button>
+  <p class="small mut" id="waNote"></p>
+</aside>
+
+<div class="camar" id="camAr" role="dialog" aria-modal="true" aria-labelledby="camArName">
+  <video id="camArVideo" playsinline muted></video>
+  <div class="camstage" id="camStage">
+    <div class="cammodel" id="camModelWrap">
+      <div class="groundshadow"></div>
+      <model-viewer id="camViewer" ar-scale="fixed" shadow-intensity="0" loading="eager" reveal="auto" alt="Product in camera AR"></model-viewer>
+    </div>
+  </div>
+  <div class="camtop">
+    <div class="grow"><strong id="camArName">Camera AR</strong><span class="small">Camera AR — product ko table par rakho, drag / scale se set karo. Ye manual placement hai, surface-tracking nahi.</span></div>
+    <button class="x" id="camArClose" type="button" aria-label="Close camera AR">✕</button>
+  </div>
+  <div class="cambottom">
+    <label>Size <input type="range" id="camScale" min="40" max="220" value="100" aria-label="Product size"></label>
+    <label>Ghumao (rotate) <input type="range" id="camRotate" min="-180" max="180" value="0" aria-label="Rotate product"></label>
+    <div class="row" style="margin:6px 0 0">
+      <button class="btn small" id="camCapture" type="button">Photo lo</button>
+      <button class="btn ghost small" id="camReset" type="button">Reset</button>
+      <button class="btn ghost small" id="camArOrder" type="button">Add to order</button>
+    </div>
+    <p class="small" id="camArStatus" style="color:#dbe4f5;margin:8px 0 0">Ungli se product ko drag karo, do ungliyon se pinch karke bara/chota karo.</p>
+  </div>
+  <div class="camintro" id="camIntro">
+    <div class="camcard">
+      <img id="camIntroImg" alt="" hidden>
+      <h3 id="camIntroTitle" style="margin:.2em 0">Table par rakho</h3>
+      <p class="mut" id="camIntroText">Camera ki ijazat do — phir product tumhare saamne, table par nazar aayega. Video kahin upload nahi hota, sirf tumhare phone par chalta hai.</p>
+      <p class="small mut">Allow camera permission, then the product appears in front of you on the table. Nothing is uploaded.</p>
+      <div class="row" style="justify-content:center">
+        <button class="btn" id="camAllow" type="button">Camera allow karo</button>
+        <button class="btn ghost" id="camIntroClose" type="button">Band karo</button>
+      </div>
+      <p class="small" id="camIntroError" style="color:#fecaca" hidden></p>
+    </div>
+  </div>
+</div>
+
+<div class="tent" id="tent"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var CATS=["Cafe & Restaurant","Bakery & Sweets","Fashion & Clothing","Shoes & Accessories","Electronics"];
+var KH="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/";
+function demoProducts(){return [
+ {id:"iphone-18-pro",name:"iPhone 18 Pro (Burgundy)",cat:CATS[4],price:563999,dims:"15.0 × 7.2 × 0.85 cm",sizes:["256GB","512GB","1TB"],img:"assets/img/iphone-18-pro.jpg",glb:"assets/models/smartphone.glb",usdz:"",featured:true,desc:"Apple iPhone 18 Pro in Burgundy — A20 Pro chip, 48MP camera with variable aperture. (Standard iPhone 18 is not out yet; the Pro launched 18 Sep 2026.) Scan the QR, place it on your table at real phone size, and check how it fits your hand and pocket.",note:"Photo: iPhone 18 Pro. 3D/AR model: modern smartphone demo model — client version uses the exact product model. Price: reported PTA-approved 256GB price, editable in Admin.",active:true,demo:true},
+ {id:"classic-cheeseburger",name:"Classic Cheeseburger",cat:CATS[0],price:650,dims:"11 × 11 × 9 cm",sizes:["Single","Double patty"],img:"assets/img/burger.jpg",glb:"assets/models/burger.glb",backupGlb:"https://models.vinish.dev/food/burger.glb",backupRealSize:true,usdz:"",featured:true,desc:"Sesame bun, charred beef patty, melting cheese, tomato, lettuce and onion. Place it on your table in AR at real size before you order — no surprises about portion size.",note:"Demo price, editable in Admin. 3D model by vinish.dev (CC BY 4.0), shown at real size.",active:true,demo:true},
+ {id:"pepperoni-pizza",name:"Pepperoni Pizza",cat:CATS[0],price:1499,dims:"30 cm diameter (board ~37 cm)",sizes:["Medium 30cm","Large 40cm"],img:"assets/img/pizza.jpg",glb:"assets/models/pizza.glb",backupGlb:"https://models.vinish.dev/food/pizza.glb",backupRealSize:true,usdz:"",featured:true,desc:"30 cm pepperoni pizza with melted cheese, olives and basil on a wooden board, cut in eight. Put it on the table in AR and see exactly how much space dinner takes.",note:"Demo price, editable in Admin. 3D model by vinish.dev (CC BY 4.0), shown at real size.",active:true,demo:true},
+ {id:"modern-laptop",name:"Modern Laptop",cat:CATS[4],price:185000,dims:"32.5 × 22.7 × 1.6 cm (open ≈23 cm tall)",sizes:["13-inch","14-inch","16-inch"],img:"assets/img/laptop.jpg",glb:"assets/models/laptop.glb",usdz:"",featured:true,desc:"Slim modern laptop, open and ready. Place it on your desk in AR at real size to check the footprint before buying.",note:"Demo price, editable in Admin. Photo and 3D/AR model are a generic modern laptop demo — client version uses the exact product model.",active:true,demo:true},
+ {id:"avocado-dish",name:"Avocado Toast Plate",cat:CATS[0],price:850,dims:"22 × 22 × 6 cm",sizes:["Regular","Large"],img:"",glb:KH+"Avocado/glTF-Binary/Avocado.glb",usdz:"",desc:"Demo dish entry. The 3D model is the open Khronos Avocado sample — replace it with the cafe's own scanned dish model.",active:true,demo:true},
+ {id:"steel-bottle",name:"Steel Water Bottle 750ml",cat:CATS[0],price:1450,dims:"8 × 8 × 26 cm",sizes:["500ml","750ml","1L"],img:"",glb:KH+"WaterBottle/glTF-Binary/WaterBottle.glb",usdz:"",desc:"Demo bottle entry using the open Khronos WaterBottle sample model.",active:true,demo:true},
+ {id:"cake-topper",name:"Celebration Cake Topper",cat:CATS[1],price:1200,dims:"12 × 8 × 10 cm",sizes:["Small","Medium"],img:"",glb:KH+"Duck/glTF-Binary/Duck.glb",usdz:"",desc:"Demo bakery entry using the open Khronos Duck sample model as a cake-topper stand-in.",active:true,demo:true},
+ {id:"display-lantern",name:"Bakery Display Lantern",cat:CATS[1],price:3200,dims:"18 × 18 × 32 cm",sizes:[],img:"",glb:KH+"Lantern/glTF-Binary/Lantern.glb",usdz:"",desc:"Demo display piece using the open Khronos Lantern sample model.",active:true,demo:true},
+ {id:"outfit-mannequin",name:"Outfit on Mannequin",cat:CATS[2],price:6500,dims:"45 × 30 × 175 cm",sizes:["S","M","L","XL"],img:"",glb:KH+"CesiumMan/glTF-Binary/CesiumMan.glb",usdz:"",desc:"Demo fashion entry using the open Khronos CesiumMan sample model. A clothing client replaces it with their outfit model.",active:true,demo:true},
+ {id:"streetwear-look",name:"Streetwear Look",cat:CATS[2],price:8900,dims:"50 × 35 × 180 cm",sizes:["M","L","XL"],img:"",glb:KH+"BrainStem/glTF-Binary/BrainStem.glb",usdz:"",desc:"Demo fashion entry using the open Khronos BrainStem sample figure as a mannequin stand-in.",active:true,demo:true},
+ {id:"vintage-camera",name:"Vintage Camera",cat:CATS[3],price:18500,dims:"14 × 9 × 10 cm",sizes:[],img:"",glb:KH+"AntiqueCamera/glTF-Binary/AntiqueCamera.glb",usdz:"",desc:"Demo accessory entry using the open Khronos AntiqueCamera sample model.",active:true,demo:true},
+ {id:"retro-speaker",name:"Retro Boombox Speaker",cat:CATS[3],price:9800,dims:"42 × 16 × 24 cm",sizes:["Black","Silver"],img:"",glb:KH+"BoomBox/glTF-Binary/BoomBox.glb",usdz:"",desc:"Demo accessory entry using the open Khronos BoomBox sample model. A shoe shop would swap in its own shoe model here.",active:true,demo:true}
+];}
+/* Featured GLBs in assets/ are rescaled to real metres and are the model-viewer src (absolute HTTPS at runtime).
+   backupGlb is ONLY a Google Scene Viewer fallback file (native fetch, browser CORS does not apply):
+   Only burger/pizza have a backup because their originals are near real size (13.7cm / 35cm);
+   phone/laptop originals are ~1.9m, so they deliberately have NO external backup — their AR always
+   uses the rescaled local GLB, never an oversized model. iPhone Quick Look: model-viewer generates USDZ
+   from the GLB on the fly when no ios-src is set; a supplied USDZ in Admin gives best iOS results. */
+var PUBLIC_URL="https://muse.ai/s/ar-product-display-system-fd7dzwa4cqxr/TBpyd9GzYi1hZWDYhn6BF9j92fcsmuZACPN7P1bqbE0";
+var state={settings:{name:"AR·Menu",tagline:"QR menus & product displays in 3D / AR",wa:"923000000000",cur:"PKR",url:""},
+ products:demoProducts(),cat:"All",query:"",cart:{},current:null,qty:1,editing:null,qrText:"",qrTitle:""};
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function safeUrl(u){u=String(u||"").trim();if(/^assets\/[A-Za-z0-9._\/-]+$/.test(u))return u;return /^https?:\/\/[^\s]+$/i.test(u)?u:""}
+function money(n){return state.settings.cur+" "+Number(n||0).toLocaleString("en-PK")}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2600)}
+/* QR base URL — browser-direct rule:
+   - Admin override (a real custom domain) always wins.
+   - Hosted on any public https host (GitHub Pages, own domain): QR uses THIS page's
+     origin+path, so scanning opens the phone browser (Chrome/Safari) directly.
+   - Inside muse.ai / file / localhost: fall back to the muse.ai shared link.
+     NOTE: muse.ai is an Android app link — if the Muse app is installed, Android
+     opens the app for muse.ai QRs and no page code can change that. Customer QRs
+     must therefore be generated from the browser-direct host (e.g. github.io). */
+function computeBaseUrl(loc,override){var o=String(override||"").trim();
+ if(/^https?:\/\//i.test(o)&&!/example\.com/i.test(o)&&o.replace(/\/$/,"")!==PUBLIC_URL)return o.replace(/[?#].*$/,"").replace(/\/$/,"");
+ var host=String((loc&&loc.hostname)||"").toLowerCase();
+ var proto=String((loc&&loc.protocol)||"");
+ if(!/^https?:$/.test(proto)||!host||host==="localhost"||/^127\./.test(host)||/^\d+\.\d+\.\d+\.\d+$/.test(host)||/(^|\.)muse\.ai$/.test(host)||host.indexOf(".")<0||/\.(invalid|internal|local|test|example)$/.test(host))return PUBLIC_URL;
+ if(/^\/spaces\//.test(String((loc&&loc.pathname)||"")))return PUBLIC_URL; /* Muse internal gateway route */
+ var path=String((loc&&loc.pathname)||"/").replace(/\/index\.html?$/i,"/").replace(/[?#].*$/,"");
+ return (String(loc.origin||(proto+"//"+host))+path).replace(/\/$/,"")}
+function baseUrl(){return computeBaseUrl(window.location,state.settings.url)}
+function deepLink(p){var base=baseUrl();return p?(base+"?product="+encodeURIComponent(p.id)):base}
+function categoryLink(c){return baseUrl()+"?category="+encodeURIComponent(c)}
+function absoluteAsset(u){u=safeUrl(u);if(!u)return "";if(/^https?:\/\//i.test(u))return u;try{return new URL(u,document.baseURI).href}catch(e){return u}}
+
+/* catalogue */
+function renderTabs(){var all=["All"].concat(CATS);$("tabs").innerHTML=all.map(function(c){return '<button type="button" class="tab" data-cat="'+esc(c)+'" aria-pressed="'+(state.cat===c)+'">'+esc(c)+"</button>"}).join("");
+ Array.prototype.forEach.call($("tabs").children,function(b){b.onclick=function(){state.cat=b.getAttribute("data-cat");renderTabs();renderGrid()}})}
+function visible(){return state.products.filter(function(p){return p.active&&(state.cat==="All"||p.cat===state.cat)&&(p.name+" "+p.cat+" "+p.desc).toLowerCase().indexOf(state.query)>=0&&!(state.cat==="All"&&!state.query&&p.featured)})}
+function cardHtml(p){var img=safeUrl(p.img);
+  return '<article class="card'+(p.featured?" feat":"")+'"><div class="visual'+(p.featured?" tall":"")+'">'+(img?'<img src="'+esc(img)+'" alt="'+esc(p.name)+'" loading="lazy">':'<div class="glyph">'+esc(p.name.charAt(0))+"</div>")+
+  '<span class="pill cat">'+esc(p.cat.split(" ")[0])+'</span><span class="dim">'+esc(p.dims)+'</span></div>'+
+  '<div class="cardbody"><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p>'+(p.note?'<div class="demo">'+esc(p.note)+'</div>':(p.demo?'<div class="demo">Demo 3D model — replaced by client\'s own model</div>':""))+
+  '<div class="price">'+esc(money(p.price))+'</div></div>'+
+  '<div class="cardactions"><button type="button" class="btn small" data-view="'+esc(p.id)+'">View in 3D / AR</button>'+
+  '<button type="button" class="btn ghost small" data-qr="'+esc(p.id)+'">QR</button></div></article>'}
+function bindCards(box){Array.prototype.forEach.call(box.querySelectorAll("[data-view]"),function(b){b.onclick=function(){openProduct(b.getAttribute("data-view"))}});
+ Array.prototype.forEach.call(box.querySelectorAll("[data-qr]"),function(b){b.onclick=function(){showQr(find(b.getAttribute("data-qr")))}})}
+function renderGrid(){var list=visible();$("emptyMsg").hidden=list.length>0;
+ $("featuredGrid").innerHTML=state.products.filter(function(p){return p.active&&p.featured}).map(cardHtml).join("");
+ bindCards($("featuredGrid"));
+ $("grid").innerHTML=list.map(cardHtml).join("");
+ bindCards($("grid"))}
+function find(id){return state.products.filter(function(p){return p.id===id})[0]}
+
+/* product modal */
+var camStream=null,viewerLoadTimer=null,viewerLoaded=false;
+function setProgress(frac){var pct=Math.max(0,Math.min(100,Math.round((frac||0)*100)));
+ $("progressWrap").hidden=pct>=100;$("progressBar").style.width=pct+"%";
+ $("loadPct").textContent=pct?("("+pct+"%)"):""}
+function armViewerTimeout(){clearTimeout(viewerLoadTimer);viewerLoaded=false;
+ viewerLoadTimer=setTimeout(function(){if(viewerLoaded)return;
+  $("viewerLoading").hidden=true;$("progressWrap").hidden=true;$("viewerFallback").style.display="block";
+  toast("3D load slow hai — Retry ya Camera AR try karo")},12000)}
+function openProduct(id,opts){var p=find(id);if(!p)return;state.current=p;state.qty=1;$("qtyOut").textContent="1";
+ $("pmName").textContent=p.name;$("pmMeta").textContent=p.cat+" · Real size: "+p.dims+" · "+money(p.price);
+ $("pmDesc").textContent=p.desc;$("pmPrice").textContent=money(p.price);
+ $("pmDemo").textContent=p.note||(p.demo?"Demo 3D model (open sample) — a client's own licensed product model replaces it.":"");
+ var sel=$("pmSize");sel.innerHTML=(p.sizes&&p.sizes.length?p.sizes:["Standard"]).map(function(s){return "<option>"+esc(s)+"</option>"}).join("");
+ var v=$("viewer");$("viewerFallback").style.display="none";hideArNotice();
+ v.setAttribute("alt","Interactive 3D model of "+p.name);
+ if(p.img&&safeUrl(p.img))v.setAttribute("poster",absoluteAsset(p.img));else v.removeAttribute("poster");
+ if(p.usdz&&safeUrl(p.usdz))v.setAttribute("ios-src",absoluteAsset(p.usdz));else v.removeAttribute("ios-src");
+ if(p.scale){var sc=Number(p.scale);v.setAttribute("scale",sc+" "+sc+" "+sc)}else v.removeAttribute("scale");
+ v.setAttribute("ar-scale","fixed");v.setAttribute("ar-placement","floor");
+ $("viewerLoading").hidden=false;setProgress(0);armViewerTimeout();
+ /* Absolute HTTPS src: Scene Viewer/WebXR cannot use relative or blob URLs. Featured GLBs are authored at real metres. */
+ v.setAttribute("src",absoluteAsset(p.glb));
+ ensureModelViewer();
+ $("camArea").hidden=true;stopCam();
+ /* In-app / iframe: native AR intent black-screens (proven on Ali's phone) — Camera AR is primary there. */
+ var embedded=isEmbeddedOrInApp();
+ /* model-viewer ka built-in AR button bhi intent fire karta hai — ar attrs sirf
+    real Chrome/Safari top-level par lagao, Muse/webview/iframe mein kabhi nahi. */
+ if(nativeArAllowed()){v.setAttribute("ar","");v.setAttribute("ar-modes","webxr scene-viewer quick-look")}
+ else{v.removeAttribute("ar");v.removeAttribute("ar-modes")}
+ $("arBtn").textContent=embedded?"Table par rakho (Camera AR)":"Table par rakho (AR)";
+ $("chromeRow").hidden=!embedded;
+ $("chromeBtn").textContent=isIOS()?"Safari mein kholo (Native AR) — link copy":"Chrome mein kholo (Native AR)";
+ $("productModal").classList.add("open");
+ var sheet=$("productModal").querySelector(".sheet");if(sheet)sheet.scrollTop=0;
+ if(opts&&opts.deep)toast(p.name+" — Table par rakho dabao, camera allow karo")}
+
+/* AR launch — never a silent no-op */
+var arFallbackTried=false;
+function isAndroid(){return /Android/i.test(navigator.userAgent)}
+function isIOS(){return /iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}
+function isEmbeddedOrInApp(){var ua=navigator.userAgent||"";
+ if(/FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|Muse|; wv\)|\bwv\b/i.test(ua))return true;
+ /* Android WebView without "; wv": Version/x Chrome/... Mobile Safari and no real Chrome token pattern */
+ if(/Android/i.test(ua)&&/Version\/[\d.]+/i.test(ua)&&!/Chrome\/[\d.]+ Mobile Safari/i.test(ua))return true;
+ try{return window.self!==window.top}catch(e){return true}}
+function isRealChrome(){var ua=navigator.userAgent||"";
+ return /Android/i.test(ua)&&/Chrome\/[\d.]+/i.test(ua)&&!/EdgA|OPR|SamsungBrowser|; wv\)/i.test(ua)}
+function isRealSafari(){var ua=navigator.userAgent||"";
+ return isIOS()&&/Safari\//i.test(ua)&&!/CriOS|FxiOS|EdgiOS/i.test(ua)}
+/* Native AR (WebXR / Scene Viewer intent / Quick Look) ONLY in a real top-level Chrome/Safari.
+   Inside Muse / any in-app webview or iframe the intent is trapped -> black screen. Never fire it there. */
+function nativeArAllowed(){return !isEmbeddedOrInApp()&&(isRealChrome()||isRealSafari())}
+function chromeIntentUrl(p){var url=deepLink(p);var noScheme=url.replace(/^https?:\/\//i,"");
+ return "intent://"+noScheme+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(url)+";end"}
+function openInChrome(p){if(!p)return;
+ /* App ke andar intent:// fire karna = kaali loading screen (Ali ke phone par proven).
+    Wahan sirf link copy karo; browser-direct QR (github.io) scan par seedha Chrome khule ga. */
+ if(isEmbeddedOrInApp()){copyText(deepLink(p),"Link copied — Chrome kholo, address bar mein paste karo, phir Table par rakho dabao");showArNotice("embedded");return}
+ if(isIOS()){copyText(deepLink(p),"Link copied — Safari mein paste karo, phir Table par rakho dabao");return}
+ if(isAndroid()&&!isRealChrome()){try{window.location.assign(chromeIntentUrl(p))}catch(e){copyText(deepLink(p),"Link copied — Chrome mein paste karo")}
+  setTimeout(function(){toast("Chrome na khula to Link copy karke Chrome mein paste karo")},1800);return}
+ copyText(deepLink(p),"Product link copied")}
+function hideArNotice(){var n=$("arNotice");n.classList.remove("show");n.innerHTML=""}
+function showArNotice(reason){var p=state.current;var n=$("arNotice");if(!p)return;
+ var browser=isIOS()?"Safari":"Chrome";
+ var head=reason==="embedded"?"Yahan Camera AR chalega — Native AR ke liye "+browser:
+   reason==="unsupported"?"Is browser mein Native AR nahi — Camera AR use karo":
+   "Native AR start nahi hua — Camera AR try karo";
+ n.innerHTML="<strong>"+esc(head)+"</strong><br>"+
+  "<span class='small'>App ke andar wale browser mein Google Scene Viewer black screen par phans jata hai, is liye yahan <strong>Table par rakho</strong> dabane se isi page mein camera khule ga — ijazat do, product table par aa jayega. Asal surface-tracking AR ke liye link <strong>"+browser+"</strong> mein kholo.</span>"+
+  "<div class='qrurl' style='margin:10px 0'>"+esc(deepLink(p))+"</div>"+
+  "<div class='row' style='margin:0'><button class='btn small' type='button' id='arCamBtn'>Camera AR kholo</button>"+
+  "<button class='btn ghost small' type='button' id='arChromeBtn'>"+(isIOS()?"Safari ke liye link copy":"Chrome mein kholo (Native AR)")+"</button>"+
+  "<button class='btn ghost small' type='button' id='arCopyLink'>Link copy karo</button></div>";
+ n.classList.add("show");
+ var c=$("arCopyLink");if(c)c.onclick=function(){copyText(deepLink(p),"Product link copied — "+browser+" mein paste karo")};
+ var cam=$("arCamBtn");if(cam)cam.onclick=function(){openCameraAr(p)};
+ var ch=$("arChromeBtn");if(ch)ch.onclick=function(){openInChrome(p)}}
+function copyText(text,okMsg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast(okMsg)},function(){toast("Copy fail — link long-press karke copy karo")})}else toast("Copy available nahi — link long-press karo")}
+function launchSceneViewer(fileUrl,p,resizable){
+ if(!nativeArAllowed()){openCameraAr(p);return} /* webview/iframe mein intent = black screen, kabhi nahi */
+ var fallback=encodeURIComponent(deepLink(p));
+ var intent="intent://arvr.google.com/scene-viewer/1.0?file="+encodeURIComponent(fileUrl)+
+  "&mode=ar_preferred&title="+encodeURIComponent(p.name+" · "+p.dims)+
+  "&resizable="+(resizable?"true":"false")+
+  "#Intent;scheme=https;package=com.google.ar.core;action=android.intent.action.VIEW;S.browser_fallback_url="+fallback+";end;";
+ window.location.assign(intent)}
+function ensureModelViewer(){if(window.customElements&&customElements.get("model-viewer"))return;
+ setTimeout(function(){if(window.customElements&&customElements.get("model-viewer"))return;
+  if(document.getElementById("mvFallbackCdn"))return;
+  var sc=document.createElement("script");sc.type="module";sc.id="mvFallbackCdn";
+  sc.src="https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js";
+  document.head.appendChild(sc);
+  setTimeout(function(){if(!(window.customElements&&customElements.get("model-viewer"))){$("viewerLoading").hidden=true;$("viewerFallback").style.display="block"}},6000);
+ },4000)}
+(function(){var v=$("viewer");
+ v.addEventListener("progress",function(e){var f=e.detail&&e.detail.totalProgress;if(typeof f==="number")setProgress(f)});
+ v.addEventListener("load",function(){viewerLoaded=true;clearTimeout(viewerLoadTimer);setProgress(1);
+  $("viewerLoading").hidden=true;$("viewerFallback").style.display="none"});
+ v.addEventListener("error",function(){clearTimeout(viewerLoadTimer);$("viewerLoading").hidden=true;
+  $("progressWrap").hidden=true;$("viewerFallback").style.display="block"});
+ v.addEventListener("ar-status",function(e){var st=e.detail&&e.detail.status;
+  if(st==="failed"){if(nativeArAllowed()&&isAndroid()&&state.current&&state.current.backupGlb&&state.current.backupRealSize&&!arFallbackTried){arFallbackTried=true;launchSceneViewer(state.current.backupGlb,state.current,true)}
+   else if(state.current)openCameraAr(state.current)}
+  if(st==="session-started")hideArNotice()});
+ $("viewerRetry").onclick=function(){var p=state.current;if(!p)return;$("viewerFallback").style.display="none";
+  $("viewerLoading").hidden=false;setProgress(0);armViewerTimeout();
+  v.removeAttribute("src");setTimeout(function(){v.setAttribute("src",absoluteAsset(p.glb))},60);ensureModelViewer()};
+ $("fallbackCamAr").onclick=function(){if(state.current)openCameraAr(state.current)};
+ $("view3dBtn").onclick=function(){hideArNotice();v.scrollIntoView({behavior:"smooth",block:"center"});
+  toast("Ungli se drag karke product ghumao, pinch se zoom karo")};
+ $("chromeBtn").onclick=function(){openInChrome(state.current)};
+ $("copyProductLink").onclick=function(){if(state.current)copyText(deepLink(state.current),"Product link copied")};
+ $("arBtn").onclick=function(){var p=state.current;if(!p)return;arFallbackTried=false;
+  /* CRITICAL: in-app webview / iframe mein activateAR ya Scene Viewer intent kabhi nahi — black screen hota hai. */
+  if(!nativeArAllowed()){openCameraAr(p);return}
+  if(!(window.customElements&&customElements.get("model-viewer"))){openCameraAr(p);return}
+  /* Scene Viewer/WebXR ko public HTTPS .glb file chahiye (github.io par assets/ wala
+     absolute URL). Single-file/data model ho to Camera AR — toota native kabhi nahi. */
+  if(!/^https:\/\//i.test(absoluteAsset(p.glb))&&!(p.backupGlb&&p.backupRealSize)){openCameraAr(p);return}
+  if(v.canActivateAR){try{var r=v.activateAR();if(r&&r.catch)r.catch(function(){openCameraAr(p)})}catch(e){openCameraAr(p)}}
+  else if(isAndroid()&&p.backupGlb&&p.backupRealSize){launchSceneViewer(p.backupGlb,p,true)}
+  else openCameraAr(p)};
+})();
+/* ---- In-page Camera AR: scan -> permission -> product in front (manual placement, honest label) ---- */
+var camArStream=null,camArProduct=null,camPos={x:0,y:0,scale:1,rot:0};
+function applyCamTransform(){var w=$("camModelWrap");
+ w.style.transform="translate(calc(-50% + "+camPos.x+"px),calc(-50% + "+camPos.y+"px)) scale("+camPos.scale+")";
+ var cv=$("camViewer");try{cv.cameraOrbit=camPos.rot+"deg 75deg auto"}catch(e){}}
+function resetCamAr(){camPos={x:0,y:0,scale:1,rot:0};$("camScale").value=100;$("camRotate").value=0;applyCamTransform()}
+function openCameraAr(p){if(!p)return;camArProduct=p;state.current=p;
+ $("camArName").textContent=p.name+" · "+money(p.price)+" · "+p.dims;
+ $("camIntroTitle").textContent=p.name+" ko table par rakho";
+ var img=$("camIntroImg");
+ if(p.img&&safeUrl(p.img)){img.src=absoluteAsset(p.img);img.alt=p.name;img.hidden=false}else img.hidden=true;
+ var cv=$("camViewer");cv.setAttribute("alt","Camera AR: "+p.name);
+ if(p.img&&safeUrl(p.img))cv.setAttribute("poster",absoluteAsset(p.img));else cv.removeAttribute("poster");
+ cv.setAttribute("src",absoluteAsset(p.glb));ensureModelViewer();
+ $("camIntroError").hidden=true;$("camIntro").hidden=false;
+ $("camArStatus").textContent="Ungli se product ko drag karo, do ungliyon se pinch karke bara/chota karo.";
+ resetCamAr();$("camAr").classList.add("open")}
+function stopCamAr(){if(camArStream){camArStream.getTracks().forEach(function(t){t.stop()});camArStream=null}
+ var vid=$("camArVideo");try{vid.pause()}catch(e){}vid.srcObject=null}
+function closeCameraAr(){stopCamAr();$("camAr").classList.remove("open")}
+$("camArClose").onclick=closeCameraAr;
+$("camIntroClose").onclick=closeCameraAr;
+$("camAllow").onclick=function(){
+ var err=$("camIntroError");err.hidden=true;
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  err.textContent="Is browser mein camera available nahi. Link copy karke Chrome (Android) ya Safari (iPhone) mein kholo — wahan Native AR bhi chalega.";
+  err.hidden=false;return}
+ $("camAllow").disabled=true;$("camAllow").textContent="Camera khul raha hai…";
+ navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false})
+ .then(function(s){camArStream=s;var vid=$("camArVideo");vid.srcObject=s;return vid.play()})
+ .then(function(){$("camIntro").hidden=true;
+  $("camArStatus").textContent="Product table par aa gaya — drag karke jagah set karo, pinch/slider se size theek karo."})
+ .catch(function(e){err.textContent="Camera permission nahi mili. Phone Settings / browser address bar ke lock icon se Camera ko Allow karo, phir dobara try karo. (Permission denied — enable Camera for this site, then retry.)";
+  err.hidden=false})
+ .then(function(){$("camAllow").disabled=false;$("camAllow").textContent="Camera allow karo"})};
+$("camScale").addEventListener("input",function(e){camPos.scale=Number(e.target.value)/100;applyCamTransform()});
+$("camRotate").addEventListener("input",function(e){camPos.rot=Number(e.target.value);applyCamTransform()});
+$("camReset").onclick=resetCamAr;
+$("camArOrder").onclick=function(){var p=camArProduct;if(!p)return;closeCameraAr();
+ var k=cartKey(p,$("pmSize").value||"Standard");
+ state.cart[k]=state.cart[k]||{id:p.id,size:$("pmSize").value||"Standard",qty:0};state.cart[k].qty+=1;
+ renderCart();closeModal("productModal");$("cartDrawer").classList.add("open");toast(p.name+" added to order")};
+(function(){var stage=$("camStage"),pointers={},dragStart=null,pinchStart=null;
+ function dist(a,b){var dx=a.x-b.x,dy=a.y-b.y;return Math.sqrt(dx*dx+dy*dy)}
+ stage.addEventListener("pointerdown",function(e){pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  try{stage.setPointerCapture(e.pointerId)}catch(err){}
+  var ids=Object.keys(pointers);
+  if(ids.length===1)dragStart={x:e.clientX,y:e.clientY,px:camPos.x,py:camPos.y};
+  if(ids.length===2){pinchStart={d:dist(pointers[ids[0]],pointers[ids[1]]),s:camPos.scale};dragStart=null}});
+ stage.addEventListener("pointermove",function(e){if(!pointers[e.pointerId])return;
+  pointers[e.pointerId]={x:e.clientX,y:e.clientY};var ids=Object.keys(pointers);
+  if(ids.length===2&&pinchStart&&pinchStart.d>0){
+   camPos.scale=Math.max(.4,Math.min(2.2,pinchStart.s*dist(pointers[ids[0]],pointers[ids[1]])/pinchStart.d));
+   $("camScale").value=Math.round(camPos.scale*100);applyCamTransform()}
+  else if(ids.length===1&&dragStart){
+   camPos.x=dragStart.px+(e.clientX-dragStart.x);camPos.y=dragStart.py+(e.clientY-dragStart.y);applyCamTransform()}});
+ function up(e){delete pointers[e.pointerId];if(!Object.keys(pointers).length){dragStart=null;pinchStart=null}}
+ stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up)})();
+$("camCapture").onclick=function(){
+ var vid=$("camArVideo"),cv=$("camViewer");
+ if(!camArStream||!vid.videoWidth){toast("Pehle camera allow karo, phir photo lo");return}
+ var W=vid.videoWidth,H=vid.videoHeight,canvas=document.createElement("canvas");
+ canvas.width=W;canvas.height=H;var ctx=canvas.getContext("2d");ctx.drawImage(vid,0,0,W,H);
+ function finish(){try{var a=document.createElement("a");a.href=canvas.toDataURL("image/png");
+   a.download=(camArProduct?camArProduct.id:"product")+"-on-table.png";document.body.appendChild(a);a.click();a.remove();
+   toast("Photo download ho gaya")}catch(e){toast("Photo save nahi hua — screenshot le lo")}}
+ if(cv&&cv.toBlob){cv.toBlob(function(blob){
+   if(!blob){finish();return}
+   var url=URL.createObjectURL(blob),im=new Image();
+   im.onload=function(){var wrap=$("camModelWrap"),r=wrap.getBoundingClientRect(),stage=$("camAr").getBoundingClientRect();
+    var sx=W/stage.width,sy=H/stage.height;
+    ctx.drawImage(im,(r.left-stage.left)*sx,(r.top-stage.top)*sy,r.width*sx,r.height*sy);
+    URL.revokeObjectURL(url);finish()};
+   im.onerror=function(){URL.revokeObjectURL(url);finish()};im.src=url},"image/png")}
+ else finish()};
+
+function closeModal(id){$(id).classList.remove("open");if(id==="productModal")stopCam()}
+Array.prototype.forEach.call(document.querySelectorAll("[data-close]"),function(b){b.onclick=function(){closeModal(b.getAttribute("data-close"))}});
+$("qtyMinus").onclick=function(){state.qty=Math.max(1,state.qty-1);$("qtyOut").textContent=state.qty};
+$("qtyPlus").onclick=function(){state.qty=Math.min(99,state.qty+1);$("qtyOut").textContent=state.qty};
+function cartKey(p,size){return p.id+"|"+size}
+$("addToOrder").onclick=function(){var p=state.current;if(!p)return;var k=cartKey(p,$("pmSize").value);
+ state.cart[k]=state.cart[k]||{id:p.id,size:$("pmSize").value,qty:0};state.cart[k].qty+=state.qty;
+ renderCart();toast(p.name+" added to order");closeModal("productModal");$("cartDrawer").classList.add("open")};
+function waLink(text){var num=String(state.settings.wa).replace(/[^0-9]/g,"");return "https://wa.me/"+num+"?text="+encodeURIComponent(text)}
+$("waOrderOne").onclick=function(){var p=state.current;if(!p)return;
+ var text="Assalam-o-Alaikum "+state.settings.name+"! I want to order:\n"+state.qty+" × "+p.name+" ("+$("pmSize").value+") — "+money(p.price*state.qty)+"\nSeen in 3D/AR, size "+p.dims+".";
+ window.open(waLink(text),"_blank","noopener")};
+$("pmQr").onclick=function(){if(state.current)showQr(state.current)};
+
+/* camera preview fallback */
+function stopCam(){if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null}}
+$("camBtn").onclick=function(){var p=state.current;$("camArea").hidden=false;
+ $("camChip").textContent=p?p.name+" · "+p.dims:"Product";
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast("Camera not available in this browser");return}
+ navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(function(s){camStream=s;$("camVideo").srcObject=s;$("camVideo").play()})
+ .catch(function(){toast("Camera permission denied or unavailable")})};
+$("camStop").onclick=function(){stopCam();$("camArea").hidden=true};
+(function(){var chip=$("camChip"),drag=null;
+ chip.addEventListener("pointerdown",function(e){drag={x:e.clientX,y:e.clientY,l:chip.offsetLeft,t:chip.offsetTop};chip.setPointerCapture(e.pointerId)});
+ chip.addEventListener("pointermove",function(e){if(!drag)return;chip.style.left=(drag.l+e.clientX-drag.x)+"px";chip.style.top=(drag.t+e.clientY-drag.y)+"px";chip.style.transform="none"});
+ chip.addEventListener("pointerup",function(){drag=null})})();
+
+/* cart */
+function cartItems(){return Object.keys(state.cart).map(function(k){var it=state.cart[k];return{key:k,p:find(it.id),size:it.size,qty:it.qty}}).filter(function(x){return x.p})}
+function renderCart(){var items=cartItems(),total=0,count=0;
+ $("cartLines").innerHTML=items.map(function(x){total+=x.p.price*x.qty;count+=x.qty;
+  return '<div class="cartline"><div class="grow"><strong>'+esc(x.p.name)+'</strong><div class="small mut">'+esc(x.size)+" · "+esc(money(x.p.price))+'</div></div>'+
+  '<span class="qty"><button type="button" data-dec="'+esc(x.key)+'" aria-label="Decrease">−</button><output>'+x.qty+'</output><button type="button" data-inc="'+esc(x.key)+'" aria-label="Increase">+</button></span>'+
+  '<strong>'+esc(money(x.p.price*x.qty))+"</strong></div>"}).join("");
+ $("cartCount").textContent=count;$("cartTotal").textContent=money(total);$("cartEmpty").hidden=items.length>0;
+ $("waNote").textContent="Opens WhatsApp to "+state.settings.wa+(state.settings.wa==="923000000000"?" (placeholder — set the real number in Admin)":"")+" with your order pre-written. No online payment is taken here.";
+ Array.prototype.forEach.call($("cartLines").querySelectorAll("[data-inc]"),function(b){b.onclick=function(){state.cart[b.getAttribute("data-inc")].qty++;renderCart()}});
+ Array.prototype.forEach.call($("cartLines").querySelectorAll("[data-dec]"),function(b){b.onclick=function(){var k=b.getAttribute("data-dec");state.cart[k].qty--;if(state.cart[k].qty<1)delete state.cart[k];renderCart()}})}
+$("openCart").onclick=function(){$("cartDrawer").classList.add("open")};
+$("closeCart").onclick=function(){$("cartDrawer").classList.remove("open")};
+$("waCheckout").onclick=function(){var items=cartItems();if(!items.length){toast("Your order is empty");return}
+ var total=0,lines=items.map(function(x){total+=x.p.price*x.qty;return x.qty+" × "+x.p.name+" ("+x.size+") — "+money(x.p.price*x.qty)});
+ var text="Assalam-o-Alaikum "+state.settings.name+"! My order:\n"+lines.join("\n")+"\nTotal: "+money(total);
+ window.open(waLink(text),"_blank","noopener")};
+
+/* QR */
+function drawQr(box,text,size){box.innerHTML="";if(window.QRCode){new QRCode(box,{text:text,width:size,height:size,correctLevel:QRCode.CorrectLevel.M})}else{box.textContent=text}}
+function showQr(p){state.qrText=deepLink(p);state.qrTitle=p?p.name:state.settings.name+" — full menu";
+ $("qrTitle").textContent=state.qrTitle;
+ $("qrSub").textContent=p?("Scan to see "+p.name+" in 3D on your table · "+money(p.price)):"Scan to open the full 3D/AR menu";
+ $("qrLink").textContent=state.qrText;drawQr($("qrBox"),state.qrText,512);
+ $("qrModal").classList.add("open")}
+$("masterQrBtn").onclick=function(){showQr(null)};
+$("catQrBtn").onclick=function(){var c=state.cat==="All"?CATS[0]:state.cat;state.qrText=categoryLink(c);state.qrTitle=c+" — category menu";
+ $("qrTitle").textContent=state.qrTitle;$("qrSub").textContent="Scan to open the "+c+" category in 3D/AR";
+ $("qrLink").textContent=state.qrText;drawQr($("qrBox"),state.qrText,512);$("qrModal").classList.add("open")};
+$("qrCopy").onclick=function(){copyText(state.qrText,"Link copied")};
+$("qrDownload").onclick=function(){var c=$("qrBox").querySelector("canvas"),img=$("qrBox").querySelector("img");
+ var href=c?c.toDataURL("image/png"):(img?img.src:"");if(!href){toast("QR image not ready");return}
+ var a=document.createElement("a");a.href=href;a.download="ar-qr.png";document.body.appendChild(a);a.click();a.remove();toast("QR PNG downloaded")};
+$("qrPrint").onclick=function(){var t=$("tent");
+ t.innerHTML="<h1>"+esc(state.settings.name)+"</h1><p style='font-size:1.3rem'>Scan to see it in 3D on your table</p><div class='qrbig' id='tentQr'></div><h2>"+esc(state.qrTitle)+"</h2><p>"+esc(state.qrText)+"</p>";
+ drawQr($("tentQr"),state.qrText,512);t.style.display="block";t.scrollIntoView({behavior:"smooth"});toast("Table tent ready below — print this page from your browser to print only the tent")};
+
+/* packages */
+var PACKS=[{n:"Starter",amt:"PKR 20,000",hot:false,items:["Up to 10 products in 3D/AR","Master menu QR + product QR codes","WhatsApp ordering","Printable table tents"]},
+{n:"Business",amt:"PKR 40,000",hot:true,items:["Up to 30 products in 3D/AR","Categories, search & cart","Admin panel to edit prices/products","Staff training session"]},
+{n:"Premium",amt:"PKR 60,000",hot:false,items:["Up to 60 products in 3D/AR","Custom branding & domain setup help","iPhone USDZ versions included","Priority updates for 3 months"]}];
+$("packs").innerHTML=PACKS.map(function(p){return '<div class="pack'+(p.hot?" hot":"")+'"><h3>'+esc(p.n)+'</h3><div class="amt">'+esc(p.amt)+'</div><p class="mut small">one-time setup example · 3D model-making per product quoted separately if client has no models</p><ul>'+p.items.map(function(i){return "<li>"+esc(i)+"</li>"}).join("")+"</ul></div>"}).join("");
+
+/* admin */
+function fillSettings(){$("setName").value=state.settings.name;$("setTagline").value=state.settings.tagline;$("setWa").value=state.settings.wa;$("setCur").value=state.settings.cur;$("setUrl").value=state.settings.url}
+function applyBrand(){$("brandName").innerHTML=esc(state.settings.name).replace("·","<span>·</span>");$("footName").textContent=state.settings.name;$("heroTagline").textContent=state.settings.tagline;$("catTitle").textContent=state.settings.name+" — live AR catalogue";
+ drawQr($("heroQr"),deepLink(null),184);$("heroQrUrl").textContent=deepLink(null);$("masterUrlText").textContent=deepLink(null);
+ $("adminMasterUrl").textContent=deepLink(null);
+ var ex=find("classic-cheeseburger")||state.products[0];$("adminProductUrl").textContent=ex?deepLink(ex):"";
+ $("setUrl").placeholder="Auto (browser-direct): "+baseUrl();
+ var _muse=/muse\.ai/.test(baseUrl());
+ $("qrHostTitle").textContent=_muse?"Customer QR browser-direct host se banao":"QR browser-direct link par hai";
+ $("qrHostNote").textContent=_muse?"— ye wala link muse.ai ka hai, jo Android par Muse app kholta hai. Customer ke QR GitHub Pages / apni domain wali copy se banao, wahan scan seedha Chrome/Safari mein khule ga, kisi app mein nahi.":"— scan karne par product seedha phone ke browser (Chrome/Safari) mein khule ga, kisi app ke andar nahi."}
+$("saveSettings").onclick=function(){state.settings.name=$("setName").value.trim()||"AR·Menu";state.settings.tagline=$("setTagline").value.trim();
+ state.settings.wa=$("setWa").value.replace(/[^0-9]/g,"")||"923000000000";state.settings.cur=$("setCur").value.trim()||"PKR";
+ var _u=safeUrl($("setUrl").value);state.settings.url=(_u&&!/example\.com/i.test(_u)&&_u.replace(/\/$/,"")!==PUBLIC_URL)?_u:"";$("setUrl").value=state.settings.url;
+ applyBrand();renderGrid();renderCart();toast("Settings applied for this session — export JSON to keep them")};
+$("pCat").innerHTML=CATS.map(function(c){return "<option>"+esc(c)+"</option>"}).join("");
+function renderAdmin(){$("adminRows").innerHTML=state.products.map(function(p){
+ return "<tr><td><strong>"+esc(p.name)+"</strong><div class='small mut'>"+esc(p.dims)+"</div></td><td>"+esc(p.cat)+"</td><td>"+esc(money(p.price))+"</td>"+
+ "<td>"+(p.active?"Active":"Hidden")+"</td><td>"+
+ '<button type="button" class="btn ghost small" data-edit="'+esc(p.id)+'">Edit</button>'+
+ '<button type="button" class="btn ghost small" data-toggle="'+esc(p.id)+'">'+(p.active?"Hide":"Show")+"</button>"+
+ '<button type="button" class="btn ghost small" data-del="'+esc(p.id)+'">Delete</button></td></tr>'}).join("");
+ Array.prototype.forEach.call($("adminRows").querySelectorAll("[data-edit]"),function(b){b.onclick=function(){startEdit(b.getAttribute("data-edit"))}});
+ Array.prototype.forEach.call($("adminRows").querySelectorAll("[data-toggle]"),function(b){b.onclick=function(){var p=find(b.getAttribute("data-toggle"));p.active=!p.active;renderAdmin();renderGrid()}});
+ Array.prototype.forEach.call($("adminRows").querySelectorAll("[data-del]"),function(b){b.onclick=function(){var id=b.getAttribute("data-del");state.products=state.products.filter(function(p){return p.id!==id});renderAdmin();renderGrid();toast("Product deleted (this session)")}})}
+function startEdit(id){var p=find(id);if(!p)return;state.editing=id;$("formTitle").textContent="Edit: "+p.name;$("cancelEdit").hidden=false;
+ $("pName").value=p.name;$("pCat").value=p.cat;$("pPrice").value=p.price;$("pDims").value=p.dims;$("pSizes").value=(p.sizes||[]).join(", ");
+ $("pImg").value=p.img||"";$("pGlb").value=p.glb||"";$("pUsdz").value=p.usdz||"";$("pDesc").value=p.desc||"";
+ $("admin").scrollIntoView({behavior:"smooth"})}
+function clearForm(){state.editing=null;$("formTitle").textContent="Add product";$("cancelEdit").hidden=true;
+ ["pName","pPrice","pDims","pSizes","pImg","pGlb","pUsdz","pDesc"].forEach(function(id){$(id).value=""})}
+$("cancelEdit").onclick=clearForm;
+$("saveProduct").onclick=function(){var name=$("pName").value.trim();if(!name){toast("Product name is required");return}
+ var glb=safeUrl($("pGlb").value);if(!glb){toast("A valid GLB model URL (https or assets/…) is required for 3D/AR");return}
+ var data={name:name,cat:$("pCat").value,price:Math.max(0,Number($("pPrice").value)||0),dims:$("pDims").value.trim()||"—",
+  sizes:$("pSizes").value.split(",").map(function(s){return s.trim()}).filter(Boolean),
+  img:safeUrl($("pImg").value),glb:glb,usdz:safeUrl($("pUsdz").value),desc:$("pDesc").value.trim(),demo:false};
+ if(state.editing){var p=find(state.editing);if(p.glb!==data.glb){delete p.backupGlb;delete p.backupRealSize;delete p.scale}Object.keys(data).forEach(function(k){p[k]=data[k]});toast("Product updated")}
+ else{data.id="p-"+Date.now().toString(36);data.active=true;state.products.unshift(data);toast("Product added")}
+ clearForm();renderAdmin();renderGrid()};
+$("exportBtn").onclick=function(){var blob=new Blob([JSON.stringify({settings:state.settings,products:state.products},null,2)],{type:"application/json"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ar-catalogue.json";document.body.appendChild(a);a.click();a.remove();toast("Catalogue JSON exported")};
+$("importFile").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;
+ f.text().then(function(t){try{var d=JSON.parse(t);if(!d||!Array.isArray(d.products))throw new Error("bad");
+  state.products=d.products.filter(function(p){return p&&p.name&&safeUrl(p.glb)}).map(function(p){p.id=String(p.id||("p-"+Math.random().toString(36).slice(2,8)));p.active=p.active!==false;p.price=Number(p.price)||0;return p});
+  if(d.settings){state.settings.name=String(d.settings.name||state.settings.name);state.settings.tagline=String(d.settings.tagline||"");state.settings.wa=String(d.settings.wa||"").replace(/[^0-9]/g,"")||state.settings.wa;state.settings.cur=String(d.settings.cur||"PKR");var _iu=safeUrl(d.settings.url);state.settings.url=(_iu&&!/example\.com/i.test(_iu)&&_iu.replace(/\/$/,"")!==PUBLIC_URL)?_iu:""}
+  fillSettings();applyBrand();renderAdmin();renderGrid();renderCart();toast("Catalogue imported: "+state.products.length+" products");
+ }catch(err){toast("Import failed — not a valid catalogue JSON")}e.target.value=""})});
+$("resetBtn").onclick=function(){state.products=demoProducts();state.cart={};clearForm();renderAdmin();renderGrid();renderCart();toast("Demo catalogue restored")};
+$("search").addEventListener("input",function(e){state.query=e.target.value.trim().toLowerCase();renderGrid()});
+
+/* init + deep links + reveals */
+fillSettings();applyBrand();renderTabs();renderGrid();renderAdmin();renderCart();
+try{var q=new URLSearchParams(window.location.search);
+ if(!q.get("product")&&window.location.hash.length>1){var hq=new URLSearchParams(window.location.hash.slice(1));if(hq.get("product"))q=hq}
+ var pid=q.get("product"),pc=q.get("category");
+ var ALIAS={burger:"classic-cheeseburger",pizza:"pepperoni-pizza",laptop:"modern-laptop",iphone:"iphone-18-pro","iphone-18":"iphone-18-pro"};
+ if(pid&&ALIAS[pid])pid=ALIAS[pid];
+ if(pc&&CATS.indexOf(pc)>=0){state.cat=pc;renderTabs();renderGrid();
+  var catEl=$("catalogue");if(catEl)catEl.scrollIntoView()}
+ /* QR scan: product seedha saamne — catalogue top nahi, product detail + bare AR/3D buttons. */
+ if(pid&&find(pid))openProduct(pid,{deep:true});
+ else if(pid)toast("Ye product nahi mila — catalogue se chuno");
+}catch(e){}
+/* Preload featured GLBs when idle so first tap is fast (each file < 1.4 MB). */
+(function(){function preload(){state.products.filter(function(p){return p.featured&&p.active}).forEach(function(p){
+  var l=document.createElement("link");l.rel="prefetch";l.as="fetch";l.href=absoluteAsset(p.glb);document.head.appendChild(l)})}
+ if("requestIdleCallback" in window)requestIdleCallback(preload,{timeout:4000});else setTimeout(preload,2500)})();
+if("IntersectionObserver" in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.08});
+ Array.prototype.forEach.call(document.querySelectorAll(".reveal"),function(el){io.observe(el)});
+}else{Array.prototype.forEach.call(document.querySelectorAll(".reveal"),function(el){el.classList.add("in")})}
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeCameraAr();closeModal("productModal");closeModal("qrModal");$("cartDrawer").classList.remove("open")}});
+</script>
+</body>
+</html>
