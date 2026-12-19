@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0e14">
-<meta name="description" content="Scan a QR code and see cafe, bakery, fashion, electronics and accessory products in interactive 3D and AR at real size, then order on WhatsApp. No app install.">
+<meta name="description" content="Scan a QR code and see cafe, bakery, fashion, electronics and accessory products in interactive 3D and in-page Camera AR, then order on WhatsApp. No app install.">
 <meta property="og:title" content="AR Product Display System">
-<meta property="og:description" content="QR menus and product displays in 3D/AR: scan, place it on your table at real size, order on WhatsApp.">
+<meta property="og:description" content="QR menus and product displays in 3D/AR: scan, place it on your table with Camera AR, order on WhatsApp.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <title>AR Product Display System — Scan. See in 3D. Order.</title>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 <script src="assets/qrcode.min.js"></script>
@@ -152,6 +154,40 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--mut)}
 .launchrow .btn{flex:1;justify-content:center;min-width:min(220px,100%);padding:14px 18px;font-size:1.02rem}
 @media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:34px}.search{margin-left:0;width:100%}th:nth-child(2),td:nth-child(2),th:nth-child(4),td:nth-child(4){display:none}td .btn{padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+
+/* ===== Final polish: premium graphics, mobile-first ===== */
+body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1000px 560px at 88% -8%,rgba(34,211,238,.20),transparent 60%),radial-gradient(820px 520px at -12% 26%,rgba(255,176,32,.16),transparent 55%),radial-gradient(700px 500px at 50% 110%,rgba(99,102,241,.14),transparent 60%),var(--bg)}
+h1,h2,h3,.brand,.price,.pack .amt{font-family:Sora,Manrope,system-ui,sans-serif}
+.hero h1{letter-spacing:-.02em}
+.hero h1 em{background:linear-gradient(92deg,#ffb020,#ff7a59);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{display:inline-block;background:rgba(34,211,238,.10);border:1px solid rgba(34,211,238,.35);padding:6px 12px;border-radius:999px}
+.btn{background:linear-gradient(135deg,#ffc44d,#ff9a1f);box-shadow:0 10px 26px rgba(255,154,31,.28);transition:transform .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(255,154,31,.36)}
+.btn.ghost{background:rgba(22,28,41,.72);box-shadow:none;backdrop-filter:blur(6px)}
+.btn.ghost:hover{border-color:var(--acc2);color:#fff}
+.card{box-shadow:0 14px 34px rgba(0,0,0,.30)}
+.card:hover{transform:translateY(-6px);border-color:rgba(255,176,32,.75);box-shadow:0 24px 48px rgba(0,0,0,.42)}
+.visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,8,14,.55));pointer-events:none}
+.visual img{transition:transform .5s ease}.card:hover .visual img{transform:scale(1.06)}
+.visual .dim,.visual .cat{z-index:2;backdrop-filter:blur(6px)}
+.sheet{background:linear-gradient(180deg,#141b2b,#0d1220);box-shadow:0 -18px 60px rgba(0,0,0,.55)}
+.modal{background:rgba(3,5,9,.82);backdrop-filter:blur(8px)}
+model-viewer{border:1px solid rgba(255,255,255,.08)}
+model-viewer::part(default-ar-button){display:none!important}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
+.chip{background:rgba(34,211,238,.10);border:1px solid rgba(34,211,238,.35);color:#cffafe;border-radius:999px;padding:6px 12px;font-size:.84rem;font-weight:700}
+.chip.warn{background:rgba(255,176,32,.12);border-color:rgba(255,176,32,.45);color:#ffe1a1}
+.step,.pack{box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.pack.hot{background:linear-gradient(180deg,rgba(255,176,32,.14),var(--bg2))}
+.notice{border-radius:16px}
+.camtop,.cambottom{backdrop-filter:blur(10px)}
+.camcard{box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.cammodel{width:min(70vw,370px);height:min(70vw,370px);top:53%}
+.camloading{position:absolute;left:50%;top:78px;transform:translateX(-50%);z-index:5;background:rgba(5,8,14,.78);border:1px solid rgba(34,211,238,.5);color:#cffafe;border-radius:999px;padding:10px 18px;font-weight:750;text-align:center;max-width:92vw;backdrop-filter:blur(8px)}
+.camfallback{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:2;width:min(86vw,340px);background:rgba(13,18,32,.94);border:1px solid var(--line);border-radius:20px;padding:16px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.camfallback img{width:100%;height:190px;object-fit:cover;border-radius:14px}
+.camhint{display:inline-block;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px}
+@media(max-width:560px){.hero{padding-top:26px}.launchrow .btn{flex:1 1 100%}.cammodel{width:min(78vw,340px);height:min(78vw,340px)}}
 @media print{body>*{display:none!important}.tent{display:block!important;color:#000;background:#fff;text-align:center;padding:40px;font-family:system-ui}.tent .qrbig{border:2px solid #000}.tent h1{font-size:2rem}}
 </style>
 </head>
@@ -168,8 +204,8 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--mut)}
   <section class="hero">
     <div>
       <div class="kicker" id="heroTagline">QR menus &amp; product displays in 3D / AR</div>
-      <h1>Scan the QR. See it <em>on your table</em>, real size. Then order.</h1>
-      <p>Customers point their phone camera at a table QR code and the dish, cake, outfit or shoe appears in interactive 3D — and in AR on supported phones — so they can check real size, texture and every angle before buying. No app to install.</p>
+      <h1>Scan the QR. See it <em>on your table</em>. Then order.</h1>
+      <p>Customers point their phone camera at a table QR code and the dish, cake, outfit or shoe appears in interactive 3D and in-page Camera AR on the table — so they can check size (demo models scaled to stated size), texture and every angle before buying. No app to install.</p>
       <div class="cta">
         <a class="btn" href="#catalogue">Browse the live demo catalogue</a>
         <button class="btn ghost" id="masterQrBtn" type="button">Show master menu QR</button>
@@ -180,7 +216,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--mut)}
       <span class="pill">Step 1 · Scan</span>
       <div class="scanbox"><div class="qrmini" id="heroQr"></div><div class="scanline"></div><div class="small mut">Table QR code — asal public link</div><div class="small" id="heroQrUrl" style="word-break:break-all;color:var(--acc2)"></div></div>
       <span class="pill">Step 2 · See in 3D / AR</span>
-      <div class="small mut">Rotate it. Zoom in. Place it on the table at true size — 24 × 24 × 9 cm, not a guess.</div>
+      <div class="small mut">Rotate it. Zoom in. Place it on the table — demo burger model stated size 11 × 11 × 9 cm par scaled hai; Camera AR mein slider se adjust hota hai.</div>
       <span class="pill">Step 3 · Order</span>
       <div class="small mut">One tap sends the order to the shop on WhatsApp.</div>
     </div></div>
@@ -188,10 +224,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--mut)}
 
   <section id="catalogue" class="reveal">
     <h2 id="catTitle">Live AR catalogue</h2>
-    <p class="sub">Pick a category, open a product, drag to rotate it in 3D, then tap <strong>Table par rakho (AR)</strong> — camera permission ke baad product table par aa jata hai. Prices and sizes below are demo values for the sample models.</p>
-    <div class="notice" style="margin:18px 0"><strong id="qrHostTitle">QR browser-direct link par hai</strong> <span id="qrHostNote">— scan karne par product seedha phone ke browser (Chrome/Safari) mein khule ga, kisi app ke andar nahi.</span> Master QR link:<div class="qrurl" id="masterUrlText" style="margin-top:8px"></div><span class="small">QR scan karte hi wohi product saamne khule ga. <strong>Table par rakho</strong> dabao, camera allow karo — product table par aa jayega (<strong>Chrome/Safari</strong> mein asal Native AR; agar page kisi app ke andar khula ho to wahan Camera AR chalega, kaali screen kabhi nahi).</span></div>
-    <div class="feathead"><h3>Try in AR — Demo Products</h3><span class="pill">Real photos · matching 3D · own QR each</span></div>
-    <p class="sub">Four ready-to-try demos: open one, rotate it in 3D, tap <strong>Table par rakho (AR)</strong>, or show its QR code and scan it with another phone.</p>
+    <p class="sub">Pick a category, open a product, drag to rotate it in 3D, then tap <strong>Table par rakho (Camera AR)</strong> — camera permission ke baad product isi page mein, table par aa jata hai (page se bahar nahi jata). Har product par price/size ka label hai: iPhone ki price reported hai, baaki featured prices demo hain aur Admin mein editable hain.</p>
+    <div class="notice" style="margin:18px 0"><strong id="qrHostTitle">QR browser-direct link par hai</strong> <span id="qrHostNote">— scan karne par product seedha phone ke browser (Chrome/Safari) mein khule ga, kisi app ke andar nahi.</span> Master QR link:<div class="qrurl" id="masterUrlText" style="margin-top:8px"></div><span class="small">QR scan karte hi wohi product saamne khule ga. <strong>Table par rakho (Camera AR)</strong> dabao, camera allow karo — product isi page mein table par aa jayega, har browser mein. Native AR (surface-tracking) Chrome/Safari mein alag optional button se try kar sakte ho; wo fail ho jaye to bhi page aur Camera AR waisa hi rahe ga — kaali screen ya auto-back nahi.</span></div>
+    <div class="feathead"><h3>Try Camera AR — Demo Products</h3><span class="pill">Real photos · 3D models labelled · own QR each</span></div>
+    <p class="sub">Four ready-to-try demos: open one, rotate it in 3D, tap <strong>Table par rakho (Camera AR)</strong>, or show its QR code and scan it with another phone.</p>
     <div class="grid" id="featuredGrid" style="margin:16px 0 8px"></div>
     <div class="tools">
       <div class="tabs" id="tabs" role="group" aria-label="Categories"></div>
@@ -204,10 +240,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--mut)}
 
   <section id="how" class="reveal">
     <h2>How it works</h2>
-    <p class="sub">Built on open web standards — Google's <code>&lt;model-viewer&gt;</code> with WebXR and Scene Viewer on Android, Quick Look on iPhone — so there is no paid AR platform and no app for customers to install.</p>
+    <p class="sub">Built on open web standards — Google's <code>&lt;model-viewer&gt;</code> plus in-page Camera AR that works in every browser, with optional native AR (WebXR / Scene Viewer on Android, Quick Look on iPhone) in Chrome/Safari. No paid AR platform, no app for customers to install.</p>
     <div class="steps">
       <div class="step"><div class="n">1</div><h3>Scan QR</h3><p>A printed QR on the table, menu card, shop window or packaging opens this catalogue — or one exact product — in the phone browser.</p></div>
-      <div class="step"><div class="n">2</div><h3>See it in 3D / AR, real size</h3><p>The product loads as a real 3D model (GLB). Customers rotate and zoom it, then place it on their table or floor at its true dimensions.</p></div>
+      <div class="step"><div class="n">2</div><h3>See it in 3D / Camera AR</h3><p>The product loads as a real 3D model (GLB), scaled to its stated size. Customers rotate and zoom it, then tap “Table par rakho” — camera khulta hai isi page mein, product table par drag/pinch se set hota hai. Native surface-tracking AR Chrome/Safari mein optional button se milta hai.</p></div>
       <div class="step"><div class="n">3</div><h3>Order on WhatsApp</h3><p>Add to order, tap checkout, and a pre-written WhatsApp message with items and total goes straight to the business number.</p></div>
     </div>
     <p class="notice" style="margin-top:22px"><strong>Honest tech note:</strong> older reel recommendations are out of date — Adobe Aero was retired on 6 Nov 2025 and Blippar/Blippbuilder subscriptions are paid/paused, so this system does not depend on either. Sketchfab, Spline or Blender are only places to <em>get or make</em> .glb models — always check each model's licence before commercial use.</p>
@@ -222,11 +258,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--mut)}
 
   <section id="faq" class="reveal">
     <h2>Honest FAQ</h2>
-    <details><summary>Does the customer need to install an app?</summary><p>No. The QR opens a web page. AR uses the phone's built-in viewer: Scene Viewer / WebXR on Android, Quick Look on iPhone (model-viewer generates a USDZ from the GLB on the fly in Safari; add a ready USDZ per product in Admin for the most reliable iPhone results).</p></details>
-    <details><summary>What does each product need?</summary><p>One 3D model file (.glb) per product, plus its real dimensions so AR shows true size. Models can come from Sketchfab/Spline downloads (check the licence), a 3D artist, or photogrammetry scans of the real product in Blender.</p></details>
+    <details><summary>Does the customer need to install an app?</summary><p>No. The QR opens a web page. “Table par rakho” opens in-page Camera AR in every browser — permission do, product table par. Native AR (Scene Viewer / WebXR on Android, Quick Look on iPhone) Chrome/Safari mein alag optional button hai; iPhone ke best result ke liye Admin mein ready USDZ add karo.</p></details>
+    <details><summary>What does each product need?</summary><p>One 3D model file (.glb) per product, plus its real dimensions so the model is scaled to its stated size (true-size placement native AR mein hota hai; Camera AR mein size slider se adjust hota hai). Models can come from Sketchfab/Spline downloads (check the licence), a 3D artist, or photogrammetry scans of the real product in Blender.</p></details>
     <details><summary>Does it work without internet?</summary><p>No — the page and 3D models load over the internet, like any website. Models are kept small so they load fast on mobile data.</p></details>
-    <details><summary>What if a phone does not support AR?</summary><p>The interactive 3D view still works everywhere: rotate, zoom and inspect. A clearly-labelled camera preview with manual placement is included as a fallback — it is not surface-tracking AR and is never presented as such.</p></details>
-    <details><summary>How do customers scan from their own phones?</summary><p>QR codes always point to the host this page is served from (the exact address is printed under each QR so you can verify before printing). Hosted on a normal web address (GitHub Pages or your own domain), scanning opens the phone browser directly — Chrome on Android, Safari on iPhone — even if other apps are installed. One exception: a muse.ai link is an app link, so Android opens the Muse app for it when installed; that is why customer QRs are generated from the browser-direct host, never from muse.ai. If you move to your own domain, just open the page there (QRs follow automatically) or set “Public menu URL” in Admin. Scanning opens that exact product. Tap “Table par rakho”, allow the camera, and the product appears on the table: inside an app browser this is in-page Camera AR (manual placement); in Chrome on Android or Safari on iPhone it is native surface-tracking AR at real size. A “Chrome mein kholo (Native AR)” button is shown inside apps.</p></details>
+    <details><summary>What if a phone does not support native AR?</summary><p>Camera AR phir bhi chalega: rear camera par product 3D mein, drag/pinch/slider se placement. Ye manual placement hai, surface-tracking nahi — aur hamesha isi label ke saath dikhaya jata hai. Camera na mile to photo fallback aur interactive 3D view bhi hai.</p></details>
+    <details><summary>How do customers scan from their own phones?</summary><p>QR codes always point to the host this page is served from (the exact address is printed under each QR so you can verify before printing). Hosted on a normal web address (GitHub Pages or your own domain), scanning opens the phone browser directly — Chrome on Android, Safari on iPhone — even if other apps are installed. One exception: a muse.ai link is an app link, so Android opens the Muse app for it when installed; that is why customer QRs are generated from the browser-direct host, never from muse.ai. If you move to your own domain, just open the page there (QRs follow automatically) or set “Public menu URL” in Admin. Scanning opens that exact product. Tap “Table par rakho (Camera AR)”, allow the camera, and the product appears on the table inside this page — in every browser, with no page change. Native surface-tracking AR is a separate optional button in Chrome (Android) / Safari (iPhone); if it fails or returns, this page stays intact and Camera AR is one tap away.</p></details>
   </section>
   <section id="admin" class="reveal">
     <h2>Admin panel</h2>
@@ -274,10 +310,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--mut)}
   <div class="sheet">
     <div class="sheethead"><h3 id="pmName"></h3><button class="x" data-close="productModal" type="button" aria-label="Close">✕</button></div>
     <p class="mut" id="pmMeta"></p>
+    <div class="chips" id="pmChips"></div>
     <div class="launchrow">
-      <button class="btn" id="arBtn" type="button">Table par rakho (AR)</button>
+      <button class="btn" id="arBtn" type="button">Table par rakho (Camera AR)</button>
       <button class="btn ghost" id="view3dBtn" type="button">3D mein dekho</button>
+      <button class="btn ghost" id="nativeArBtn" type="button" hidden>Native AR try karo (Chrome/Safari)</button>
     </div>
+    <p class="small mut" style="margin:2px 0 0">Camera AR isi page mein khulta hai — product table par, drag/pinch se set karo. Native AR optional hai; fail ho to page waisa hi rahe ga.</p>
     <div class="row" id="chromeRow" hidden style="margin:6px 0 0">
       <button class="btn ghost small" id="chromeBtn" type="button" style="flex:1;justify-content:center">Chrome mein kholo (Native AR)</button>
       <button class="btn ghost small" id="copyProductLink" type="button">Link copy karo</button>
@@ -303,7 +342,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--mut)}
       <button class="btn ghost" id="camBtn" type="button">Camera preview (manual placement)</button>
     </div>
     <div id="camArea" hidden>
-      <p class="small mut">Manual-placement camera preview — drag the label to position it. This is <strong>not</strong> surface-tracking AR; use “Table par rakho (AR)” above — Camera AR inside apps, native AR in Chrome/Safari.</p>
+      <p class="small mut">Manual-placement camera preview — drag the label to position it. This is <strong>not</strong> surface-tracking AR; use “Table par rakho (Camera AR)” above — har browser mein isi page mein chalta hai; Native AR Chrome/Safari mein optional hai.</p>
       <div class="camwrap"><video class="cam" id="camVideo" playsinline muted></video><div class="camchip" id="camChip"></div></div>
       <div class="row"><button class="btn ghost small" id="camStop" type="button">Stop camera</button></div>
     </div>
@@ -341,6 +380,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--mut)}
       <model-viewer id="camViewer" ar-scale="fixed" shadow-intensity="0" loading="eager" reveal="auto" alt="Product in camera AR"></model-viewer>
     </div>
   </div>
+  <div class="camloading" id="camLoading" hidden>3D model load ho raha hai… <span id="camLoadPct"></span></div>
+  <div class="camfallback" id="camFallback" hidden>
+    <img id="camFallbackImg" alt="">
+    <p style="margin:12px 0 4px"><strong>3D model load nahi hua</strong></p>
+    <p class="small mut" style="margin:0 0 12px">Photo dikha rahe hain taake screen khaali na ho. Internet check karke dobara try karo.</p>
+    <button class="btn small" id="camRetry" type="button">3D dobara try karo</button>
+  </div>
   <div class="camtop">
     <div class="grow"><strong id="camArName">Camera AR</strong><span class="small">Camera AR — product ko table par rakho, drag / scale se set karo. Ye manual placement hai, surface-tracking nahi.</span></div>
     <button class="x" id="camArClose" type="button" aria-label="Close camera AR">✕</button>
@@ -353,7 +399,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--mut)}
       <button class="btn ghost small" id="camReset" type="button">Reset</button>
       <button class="btn ghost small" id="camArOrder" type="button">Add to order</button>
     </div>
-    <p class="small" id="camArStatus" style="color:#dbe4f5;margin:8px 0 0">Ungli se product ko drag karo, do ungliyon se pinch karke bara/chota karo.</p>
+    <p class="small" style="color:#dbe4f5;margin:8px 0 0"><span class="camhint" id="camArStatus">Ungli se product ko drag karo, do ungliyon se pinch karke bara/chota karo.</span></p>
   </div>
   <div class="camintro" id="camIntro">
     <div class="camcard">
@@ -363,6 +409,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--mut)}
       <p class="small mut">Allow camera permission, then the product appears in front of you on the table. Nothing is uploaded.</p>
       <div class="row" style="justify-content:center">
         <button class="btn" id="camAllow" type="button">Camera allow karo</button>
+        <button class="btn ghost" id="camNoCam" type="button">Bina camera dekho</button>
         <button class="btn ghost" id="camIntroClose" type="button">Band karo</button>
       </div>
       <p class="small" id="camIntroError" style="color:#fecaca" hidden></p>
@@ -378,10 +425,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--mut)}
 var CATS=["Cafe & Restaurant","Bakery & Sweets","Fashion & Clothing","Shoes & Accessories","Electronics"];
 var KH="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/";
 function demoProducts(){return [
- {id:"iphone-18-pro",name:"iPhone 18 Pro (Burgundy)",cat:CATS[4],price:563999,dims:"15.0 × 7.2 × 0.85 cm",sizes:["256GB","512GB","1TB"],img:"assets/img/iphone-18-pro.jpg",glb:"assets/models/smartphone.glb",usdz:"",featured:true,desc:"Apple iPhone 18 Pro in Burgundy — A20 Pro chip, 48MP camera with variable aperture. (Standard iPhone 18 is not out yet; the Pro launched 18 Sep 2026.) Scan the QR, place it on your table at real phone size, and check how it fits your hand and pocket.",note:"Photo: iPhone 18 Pro. 3D/AR model: modern smartphone demo model — client version uses the exact product model. Price: reported PTA-approved 256GB price, editable in Admin.",active:true,demo:true},
- {id:"classic-cheeseburger",name:"Classic Cheeseburger",cat:CATS[0],price:650,dims:"11 × 11 × 9 cm",sizes:["Single","Double patty"],img:"assets/img/burger.jpg",glb:"assets/models/burger.glb",backupGlb:"https://models.vinish.dev/food/burger.glb",backupRealSize:true,usdz:"",featured:true,desc:"Sesame bun, charred beef patty, melting cheese, tomato, lettuce and onion. Place it on your table in AR at real size before you order — no surprises about portion size.",note:"Demo price, editable in Admin. 3D model by vinish.dev (CC BY 4.0), shown at real size.",active:true,demo:true},
- {id:"pepperoni-pizza",name:"Pepperoni Pizza",cat:CATS[0],price:1499,dims:"30 cm diameter (board ~37 cm)",sizes:["Medium 30cm","Large 40cm"],img:"assets/img/pizza.jpg",glb:"assets/models/pizza.glb",backupGlb:"https://models.vinish.dev/food/pizza.glb",backupRealSize:true,usdz:"",featured:true,desc:"30 cm pepperoni pizza with melted cheese, olives and basil on a wooden board, cut in eight. Put it on the table in AR and see exactly how much space dinner takes.",note:"Demo price, editable in Admin. 3D model by vinish.dev (CC BY 4.0), shown at real size.",active:true,demo:true},
- {id:"modern-laptop",name:"Modern Laptop",cat:CATS[4],price:185000,dims:"32.5 × 22.7 × 1.6 cm (open ≈23 cm tall)",sizes:["13-inch","14-inch","16-inch"],img:"assets/img/laptop.jpg",glb:"assets/models/laptop.glb",usdz:"",featured:true,desc:"Slim modern laptop, open and ready. Place it on your desk in AR at real size to check the footprint before buying.",note:"Demo price, editable in Admin. Photo and 3D/AR model are a generic modern laptop demo — client version uses the exact product model.",active:true,demo:true},
+ {id:"iphone-18-pro",name:"iPhone 18 Pro (Burgundy)",cat:CATS[4],price:563999,dims:"≈15.0 × 7.4 cm phone size (demo 3D model)",sizes:["256GB","512GB","1TB"],img:"assets/img/iphone-18-pro.jpg",glb:"assets/models/smartphone.glb",usdz:"",featured:true,desc:"Apple iPhone 18 Pro in Burgundy — A20 Pro chip, 48MP camera with variable aperture. (Standard iPhone 18 is not out yet; the Pro launched 18 Sep 2026.) Scan the QR, place the phone-size demo model on your table in Camera AR (size slider se adjust hota hai), and check the look from every angle.",note:"Photo: iPhone 18 Pro (real). 3D/Camera-AR model: generic modern smartphone demo model, phone size par scaled — client version uses the exact product model. Price: reported PTA-approved 256GB price (PKR 563,999), editable in Admin; 512GB / 1TB ki price WhatsApp par confirm hogi.",active:true,demo:true},
+ {id:"classic-cheeseburger",name:"Classic Cheeseburger",cat:CATS[0],price:650,dims:"11 × 11 × 9 cm",sizes:["Regular (11 cm)"],img:"assets/img/burger.jpg",glb:"assets/models/burger.glb",backupGlb:"https://models.vinish.dev/food/burger.glb",backupRealSize:true,usdz:"",featured:true,desc:"Sesame bun, charred beef patty, melting cheese, tomato, lettuce and onion. Place it on your table in Camera AR before you order — model 11 cm stated size par scaled hai, slider se apni table ke hisaab se adjust karo.",note:"Demo price, editable in Admin. 3D model by vinish.dev (CC BY 4.0), scaled to the stated size; Camera AR mein size adjustable hai.",active:true,demo:true},
+ {id:"pepperoni-pizza",name:"Pepperoni Pizza",cat:CATS[0],price:1499,dims:"30 cm diameter pizza, board ≈37 cm, height ≈3 cm",sizes:["Medium (30 cm)"],img:"assets/img/pizza.jpg",glb:"assets/models/pizza.glb",backupGlb:"https://models.vinish.dev/food/pizza.glb",backupRealSize:true,usdz:"",featured:true,desc:"30 cm pepperoni pizza with melted cheese, olives and basil on a wooden board, cut in eight. Put it on the table in Camera AR and see exactly how much space dinner takes.",note:"Demo price, editable in Admin. 3D model by vinish.dev (CC BY 4.0), scaled to the stated size; Camera AR mein size adjustable hai.",active:true,demo:true},
+ {id:"modern-laptop",name:"Modern Laptop",cat:CATS[4],price:185000,dims:"32.5 cm wide, open ≈22.8 cm tall (demo model)",sizes:["14-inch class (demo)"],img:"assets/img/laptop.jpg",glb:"assets/models/laptop.glb",usdz:"",featured:true,desc:"Slim modern laptop (generic demo), open and ready. Place it on your desk in Camera AR to check the footprint before buying — exact brand/model client version mein hoga.",note:"Demo price, editable in Admin. Photo and 3D/AR model are a generic modern laptop demo — client version uses the exact product model.",active:true,demo:true},
  {id:"avocado-dish",name:"Avocado Toast Plate",cat:CATS[0],price:850,dims:"22 × 22 × 6 cm",sizes:["Regular","Large"],img:"",glb:KH+"Avocado/glTF-Binary/Avocado.glb",usdz:"",desc:"Demo dish entry. The 3D model is the open Khronos Avocado sample — replace it with the cafe's own scanned dish model.",active:true,demo:true},
  {id:"steel-bottle",name:"Steel Water Bottle 750ml",cat:CATS[0],price:1450,dims:"8 × 8 × 26 cm",sizes:["500ml","750ml","1L"],img:"",glb:KH+"WaterBottle/glTF-Binary/WaterBottle.glb",usdz:"",desc:"Demo bottle entry using the open Khronos WaterBottle sample model.",active:true,demo:true},
  {id:"cake-topper",name:"Celebration Cake Topper",cat:CATS[1],price:1200,dims:"12 × 8 × 10 cm",sizes:["Small","Medium"],img:"",glb:KH+"Duck/glTF-Binary/Duck.glb",usdz:"",desc:"Demo bakery entry using the open Khronos Duck sample model as a cake-topper stand-in.",active:true,demo:true},
@@ -433,7 +480,7 @@ function visible(){return state.products.filter(function(p){return p.active&&(st
 function cardHtml(p){var img=safeUrl(p.img);
   return '<article class="card'+(p.featured?" feat":"")+'"><div class="visual'+(p.featured?" tall":"")+'">'+(img?'<img src="'+esc(img)+'" alt="'+esc(p.name)+'" loading="lazy">':'<div class="glyph">'+esc(p.name.charAt(0))+"</div>")+
   '<span class="pill cat">'+esc(p.cat.split(" ")[0])+'</span><span class="dim">'+esc(p.dims)+'</span></div>'+
-  '<div class="cardbody"><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p>'+(p.note?'<div class="demo">'+esc(p.note)+'</div>':(p.demo?'<div class="demo">Demo 3D model — replaced by client\'s own model</div>':""))+
+  '<div class="cardbody"><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p>'+(p.note?'<div class="demo">'+esc(p.note)+'</div>':(p.demo?'<div class="demo">Demo price, size &amp; 3D model (editable) — replaced by client\'s own product</div>':""))+
   '<div class="price">'+esc(money(p.price))+'</div></div>'+
   '<div class="cardactions"><button type="button" class="btn small" data-view="'+esc(p.id)+'">View in 3D / AR</button>'+
   '<button type="button" class="btn ghost small" data-qr="'+esc(p.id)+'">QR</button></div></article>'}
@@ -456,7 +503,7 @@ function armViewerTimeout(){clearTimeout(viewerLoadTimer);viewerLoaded=false;
   $("viewerLoading").hidden=true;$("progressWrap").hidden=true;$("viewerFallback").style.display="block";
   toast("3D load slow hai — Retry ya Camera AR try karo")},12000)}
 function openProduct(id,opts){var p=find(id);if(!p)return;state.current=p;state.qty=1;$("qtyOut").textContent="1";
- $("pmName").textContent=p.name;$("pmMeta").textContent=p.cat+" · Real size: "+p.dims+" · "+money(p.price);
+ $("pmName").textContent=p.name;$("pmMeta").textContent=p.cat+" · Size: "+p.dims+" · "+money(p.price);
  $("pmDesc").textContent=p.desc;$("pmPrice").textContent=money(p.price);
  $("pmDemo").textContent=p.note||(p.demo?"Demo 3D model (open sample) — a client's own licensed product model replaces it.":"");
  var sel=$("pmSize");sel.innerHTML=(p.sizes&&p.sizes.length?p.sizes:["Standard"]).map(function(s){return "<option>"+esc(s)+"</option>"}).join("");
@@ -477,12 +524,14 @@ function openProduct(id,opts){var p=find(id);if(!p)return;state.current=p;state.
     real Chrome/Safari top-level par lagao, Muse/webview/iframe mein kabhi nahi. */
  if(nativeArAllowed()){v.setAttribute("ar","");v.setAttribute("ar-modes","webxr scene-viewer quick-look")}
  else{v.removeAttribute("ar");v.removeAttribute("ar-modes")}
- $("arBtn").textContent=embedded?"Table par rakho (Camera AR)":"Table par rakho (AR)";
+ $("arBtn").textContent="Table par rakho (Camera AR)";
+ $("nativeArBtn").hidden=!nativeArAllowed();
+ $("pmChips").innerHTML='<span class="chip">Size: '+esc(p.dims)+'</span><span class="chip">'+esc(money(p.price))+(p.id==="iphone-18-pro"?" · reported 256GB":(p.featured?" · demo price":" · demo"))+'</span><span class="chip warn">Camera AR: isi page mein</span>';
  $("chromeRow").hidden=!embedded;
  $("chromeBtn").textContent=isIOS()?"Safari mein kholo (Native AR) — link copy":"Chrome mein kholo (Native AR)";
  $("productModal").classList.add("open");
  var sheet=$("productModal").querySelector(".sheet");if(sheet)sheet.scrollTop=0;
- if(opts&&opts.deep)toast(p.name+" — Table par rakho dabao, camera allow karo")}
+ if(opts&&opts.deep)toast(p.name+" — Table par rakho (Camera AR) dabao, camera allow karo")}
 
 /* AR launch — never a silent no-op */
 var arFallbackTried=false;
@@ -515,9 +564,9 @@ function showArNotice(reason){var p=state.current;var n=$("arNotice");if(!p)retu
  var browser=isIOS()?"Safari":"Chrome";
  var head=reason==="embedded"?"Yahan Camera AR chalega — Native AR ke liye "+browser:
    reason==="unsupported"?"Is browser mein Native AR nahi — Camera AR use karo":
-   "Native AR start nahi hua — Camera AR try karo";
+   "Native AR start nahi hua — koi baat nahi, Camera AR yahin hai";
  n.innerHTML="<strong>"+esc(head)+"</strong><br>"+
-  "<span class='small'>App ke andar wale browser mein Google Scene Viewer black screen par phans jata hai, is liye yahan <strong>Table par rakho</strong> dabane se isi page mein camera khule ga — ijazat do, product table par aa jayega. Asal surface-tracking AR ke liye link <strong>"+browser+"</strong> mein kholo.</span>"+
+  "<span class='small'><strong>Table par rakho (Camera AR)</strong> dabao — isi page mein camera khule ga, ijazat do, product table par aa jayega. Page se bahar nahi jayega. Asal surface-tracking Native AR ke liye link <strong>"+browser+"</strong> mein kholo.</span>"+
   "<div class='qrurl' style='margin:10px 0'>"+esc(deepLink(p))+"</div>"+
   "<div class='row' style='margin:0'><button class='btn small' type='button' id='arCamBtn'>Camera AR kholo</button>"+
   "<button class='btn ghost small' type='button' id='arChromeBtn'>"+(isIOS()?"Safari ke liye link copy":"Chrome mein kholo (Native AR)")+"</button>"+
@@ -550,8 +599,7 @@ function ensureModelViewer(){if(window.customElements&&customElements.get("model
  v.addEventListener("error",function(){clearTimeout(viewerLoadTimer);$("viewerLoading").hidden=true;
   $("progressWrap").hidden=true;$("viewerFallback").style.display="block"});
  v.addEventListener("ar-status",function(e){var st=e.detail&&e.detail.status;
-  if(st==="failed"){if(nativeArAllowed()&&isAndroid()&&state.current&&state.current.backupGlb&&state.current.backupRealSize&&!arFallbackTried){arFallbackTried=true;launchSceneViewer(state.current.backupGlb,state.current,true)}
-   else if(state.current)openCameraAr(state.current)}
+  if(st==="failed"){showArNotice("failed");toast("Native AR start nahi hua — Table par rakho (Camera AR) dabao")}
   if(st==="session-started")hideArNotice()});
  $("viewerRetry").onclick=function(){var p=state.current;if(!p)return;$("viewerFallback").style.display="none";
   $("viewerLoading").hidden=false;setProgress(0);armViewerTimeout();
@@ -561,19 +609,39 @@ function ensureModelViewer(){if(window.customElements&&customElements.get("model
   toast("Ungli se drag karke product ghumao, pinch se zoom karo")};
  $("chromeBtn").onclick=function(){openInChrome(state.current)};
  $("copyProductLink").onclick=function(){if(state.current)copyText(deepLink(state.current),"Product link copied")};
- $("arBtn").onclick=function(){var p=state.current;if(!p)return;arFallbackTried=false;
-  /* CRITICAL: in-app webview / iframe mein activateAR ya Scene Viewer intent kabhi nahi — black screen hota hai. */
-  if(!nativeArAllowed()){openCameraAr(p);return}
-  if(!(window.customElements&&customElements.get("model-viewer"))){openCameraAr(p);return}
-  /* Scene Viewer/WebXR ko public HTTPS .glb file chahiye (github.io par assets/ wala
-     absolute URL). Single-file/data model ho to Camera AR — toota native kabhi nahi. */
-  if(!/^https:\/\//i.test(absoluteAsset(p.glb))&&!(p.backupGlb&&p.backupRealSize)){openCameraAr(p);return}
-  if(v.canActivateAR){try{var r=v.activateAR();if(r&&r.catch)r.catch(function(){openCameraAr(p)})}catch(e){openCameraAr(p)}}
+ /* PRIMARY (Ali phone-test fix): "Table par rakho" ALWAYS in-page Camera AR,
+    har browser mein — real Chrome/Safari mein bhi. Native activateAR/intent
+    primary kabhi nahi: permission ke baad session fail hokar page par wapas
+    aa jata tha, product nazar nahi aata tha. Camera AR page se bahar nahi jata. */
+ $("arBtn").onclick=function(){var p=state.current;if(!p)return;openCameraAr(p)};
+ /* SECONDARY, optional: Native AR sirf real Chrome/Safari top-level par.
+    Fail/return ho to page intact, notice mein Camera AR ek tap par. */
+ $("nativeArBtn").onclick=function(){var p=state.current;if(!p)return;arFallbackTried=false;
+  if(!nativeArAllowed()){showArNotice("embedded");return}
+  if(!(window.customElements&&customElements.get("model-viewer"))){showArNotice("failed");return}
+  if(!/^https:\/\//i.test(absoluteAsset(p.glb))&&!(p.backupGlb&&p.backupRealSize)){showArNotice("unsupported");return}
+  function nativeFail(){showArNotice("failed");toast("Native AR start nahi hua — Camera AR ek tap par hai")}
+  if(v.canActivateAR){try{var r=v.activateAR();if(r&&r.catch)r.catch(nativeFail)}catch(e){nativeFail()}}
   else if(isAndroid()&&p.backupGlb&&p.backupRealSize){launchSceneViewer(p.backupGlb,p,true)}
-  else openCameraAr(p)};
+  else showArNotice("unsupported")};
 })();
 /* ---- In-page Camera AR: scan -> permission -> product in front (manual placement, honest label) ---- */
 var camArStream=null,camArProduct=null,camPos={x:0,y:0,scale:1,rot:0};
+var camModelTimer=null,camArPushed=false,camClosingViaPop=false;
+function camSetLoading(on,pct){$("camLoading").hidden=!on;
+ $("camLoadPct").textContent=(typeof pct==="number"&&pct>0&&pct<100)?("("+Math.round(pct*100)+"%)"):""}
+function camShowFallback(){camSetLoading(false);var p=camArProduct;
+ var im=$("camFallbackImg");
+ if(p&&p.img&&safeUrl(p.img)){im.src=absoluteAsset(p.img);im.alt=p.name;im.hidden=false}else im.hidden=true;
+ $("camFallback").hidden=false;
+ $("camArStatus").textContent="3D load nahi hua — photo dikha rahe hain, Retry dabao ya band karke 3D view dekho."}
+function camLoadModel(p){var cv=$("camViewer");$("camFallback").hidden=true;camSetLoading(true,0);
+ clearTimeout(camModelTimer);
+ /* Model-viewer script hi na aaye / model atak jaye to photo fallback, blank kabhi nahi */
+ camModelTimer=setTimeout(function(){if($("camAr").classList.contains("open"))camShowFallback()},15000);
+ cv.removeAttribute("src");
+ setTimeout(function(){cv.setAttribute("src",absoluteAsset(p.glb))},30);
+ ensureModelViewer()}
 function applyCamTransform(){var w=$("camModelWrap");
  w.style.transform="translate(calc(-50% + "+camPos.x+"px),calc(-50% + "+camPos.y+"px)) scale("+camPos.scale+")";
  var cv=$("camViewer");try{cv.cameraOrbit=camPos.rot+"deg 75deg auto"}catch(e){}}
@@ -585,26 +653,60 @@ function openCameraAr(p){if(!p)return;camArProduct=p;state.current=p;
  if(p.img&&safeUrl(p.img)){img.src=absoluteAsset(p.img);img.alt=p.name;img.hidden=false}else img.hidden=true;
  var cv=$("camViewer");cv.setAttribute("alt","Camera AR: "+p.name);
  if(p.img&&safeUrl(p.img))cv.setAttribute("poster",absoluteAsset(p.img));else cv.removeAttribute("poster");
- cv.setAttribute("src",absoluteAsset(p.glb));ensureModelViewer();
+ /* GLB preload + load shuru permission se pehle, taake Allow ke baad product foran aaye */
+ try{var l=document.createElement("link");l.rel="prefetch";l.as="fetch";l.href=absoluteAsset(p.glb);document.head.appendChild(l)}catch(e){}
+ camLoadModel(p);
  $("camIntroError").hidden=true;$("camIntro").hidden=false;
  $("camArStatus").textContent="Ungli se product ko drag karo, do ungliyon se pinch karke bara/chota karo.";
- resetCamAr();$("camAr").classList.add("open")}
+ resetCamAr();$("camAr").classList.add("open");
+ document.body.style.overflow="hidden";
+ /* Phone Back = Camera AR band, page se bahar nahi (auto-back fix) */
+ if(!camArPushed){try{history.pushState({camAr:1},"");camArPushed=true}catch(e){}}}
 function stopCamAr(){if(camArStream){camArStream.getTracks().forEach(function(t){t.stop()});camArStream=null}
  var vid=$("camArVideo");try{vid.pause()}catch(e){}vid.srcObject=null}
-function closeCameraAr(){stopCamAr();$("camAr").classList.remove("open")}
+function closeCameraAr(){if(camArPushed&&!camClosingViaPop){camArPushed=false;try{history.back();return}catch(e){}}
+ camArPushed=false;clearTimeout(camModelTimer);camSetLoading(false);$("camFallback").hidden=true;
+ stopCamAr();$("camAr").classList.remove("open");document.body.style.overflow=""}
+window.addEventListener("popstate",function(){if($("camAr").classList.contains("open")){
+ camClosingViaPop=true;camArPushed=false;closeCameraAr();camClosingViaPop=false}});
+(function(){var cv=$("camViewer");
+ cv.addEventListener("progress",function(e){var f=e.detail&&e.detail.totalProgress;
+  if(typeof f==="number"&&f<1)camSetLoading(true,f)});
+ cv.addEventListener("load",function(){clearTimeout(camModelTimer);camSetLoading(false);$("camFallback").hidden=true});
+ cv.addEventListener("error",function(){clearTimeout(camModelTimer);
+  if($("camAr").classList.contains("open"))camShowFallback()});
+ $("camRetry").onclick=function(){if(camArProduct)camLoadModel(camArProduct)};
+ $("camNoCam").onclick=function(){$("camIntro").hidden=true;
+  $("camArStatus").textContent="Bina camera: product 3D mein hai — drag/pinch/slider se set karo. Asal table ke liye Camera allow karo."};
+ /* play() reject ho to screen tap par dobara start */
+ $("camAr").addEventListener("click",function(){var vid=$("camArVideo");
+  if(camArStream&&vid.paused){vid.muted=true;var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){})}})})();
 $("camArClose").onclick=closeCameraAr;
 $("camIntroClose").onclick=closeCameraAr;
 $("camAllow").onclick=function(){
  var err=$("camIntroError");err.hidden=true;
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-  err.textContent="Is browser mein camera available nahi. Link copy karke Chrome (Android) ya Safari (iPhone) mein kholo — wahan Native AR bhi chalega.";
+  err.textContent="Is browser mein camera available nahi. 'Bina camera dekho' dabao, ya link Chrome (Android) / Safari (iPhone) mein kholo.";
   err.hidden=false;return}
  $("camAllow").disabled=true;$("camAllow").textContent="Camera khul raha hai…";
+ function startStream(s){camArStream=s;var vid=$("camArVideo");
+  vid.muted=true;vid.setAttribute("playsinline","");vid.srcObject=s;
+  var pr;try{pr=vid.play()}catch(e){pr=null}
+  function done(){$("camIntro").hidden=true;
+   $("camArStatus").textContent="Product table par aa gaya — drag karke jagah set karo, pinch/slider se size theek karo."}
+  if(pr&&pr.then)pr.then(done,function(){done();
+   $("camArStatus").textContent="Camera start karne ke liye screen par tap karo — product table par hai, drag/pinch se set karo."});
+  else done()}
  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false})
- .then(function(s){camArStream=s;var vid=$("camArVideo");vid.srcObject=s;return vid.play()})
- .then(function(){$("camIntro").hidden=true;
-  $("camArStatus").textContent="Product table par aa gaya — drag karke jagah set karo, pinch/slider se size theek karo."})
- .catch(function(e){err.textContent="Camera permission nahi mili. Phone Settings / browser address bar ke lock icon se Camera ko Allow karo, phir dobara try karo. (Permission denied — enable Camera for this site, then retry.)";
+ .then(startStream,function(e){
+  /* Rear camera na mile (laptop / purana phone) to koi bhi camera try karo */
+  if(e&&(e.name==="OverconstrainedError"||e.name==="NotFoundError"||e.name==="DevicesNotFoundError"))
+   return navigator.mediaDevices.getUserMedia({video:true,audio:false}).then(startStream);
+  throw e})
+ .catch(function(e){var denied=e&&(e.name==="NotAllowedError"||e.name==="PermissionDeniedError");
+  err.textContent=denied?
+   "Camera permission nahi mili. Browser address bar ke lock/site icon se Camera ko Allow karo (ya Phone Settings > Apps > Chrome > Permissions > Camera), phir dobara 'Camera allow karo' dabao. Tab tak 'Bina camera dekho' se product 3D mein dekh sakte ho.":
+   "Camera start nahi hua ("+(e&&e.name?e.name:"error")+"). Doosri app camera use kar rahi ho to use band karke dobara try karo, ya 'Bina camera dekho' dabao.";
   err.hidden=false})
  .then(function(){$("camAllow").disabled=false;$("camAllow").textContent="Camera allow karo"})};
 $("camScale").addEventListener("input",function(e){camPos.scale=Number(e.target.value)/100;applyCamTransform()});
